@@ -1,0 +1,92 @@
+---
+title: "Psych 258: Final Project Asisgnment 2"
+author: "Seongmin Park"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+    toc_depth: 2
+    theme: cosmo
+    highlight: haddock
+editor_options:
+  chunk_output_type: console
+knit: (function(input, ...) rmarkdown::render(input, output_file = xfun::with_ext(basename(input), "html"), output_dir = dirname(input)))
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## 1. Final methodological research question
+
+In this project, I plan to examine the applicability of SEMtree, which is a combination of the SEM framework and a machine learning-based decision tree. Despite the well-known advantages of SEMtree for investigating unobserved heterogeneity with a set of covariates, the methodological literature is somewhat limited in providing empirical evidence to recommend proper guidelines to applied researchers. Specifically, I aim to evaluate the performance of SEMtree in detecting interaction effects within a latent growth modeling framework, which is highlighted as the main advantage of this method. In addition, by comparing several options for the node-splitting methods in the semtree package, I will re- examine power, type 1 error, class recovery, and cut point precision as an extension of [@arnold2021].
+
+## 2. Study design and evaluation criteria
+
+In this study, the data will be generated from a linear or quadratic latent growth model, with 4 to 5 time points. Given that a considerable number of empirical studies have reported quadratic growth, it is reasonable to consider this higher-degree polynomial model. This model will serve as a template model in SEMtree. Time-varying observed indicators will be multivariate normal. In addition, it will be possible to consider the ’focus parameters’ option in semtree to focus only on the heterogeneity of target parameters. For example, given that growth mixture models often constrain the variance of latent variables to 0 to address the model convergence issues (i.e., latent class growth model)(Jung & Wickrama, 2008), node splits can be driven exclusively by fixed effects, while the random effects of the intercept and slopes can be estimated freely as remaining parameters. Plus, time-dependent factor loadings and residual variances can be constrained to be equal. The simulation conditions will vary sample size, balanced and imbalanced cut points, node-splitting options (naive, fair, and score-based), and covariate measurement scales across the two target splittable covariates (X1 and X2) to evaluate interaction effect detection across dichotomous, ordinal, and continuous variables. Two noise variables (X3 and X4) will also be introduced. Model performance will be evaluated by statistical power, class recovery, and cut-point precision.
+
+- **Population/data-generating model**: Quadratic latent growth model, to examine whether SEMtree works well with nonlinear latent growth model while introducing interaction effect.
+
+<!-- -->
+
+- **Simulation factors and manipulated conditions**:
+
+  - [2] Sample size: 500, 2000
+
+  - [2] Cut point location: 50:50 and 20:80
+
+  - [3] Node-splitting options: naive, fair, score-based
+
+  - [2] Measurement scales of node-splitting covariates: (continuous, continuous), (binary, binary)
+
+- Fixed conditions: Two noise covariate (continuous: normally distributed, binary: randomly and equally assigned), max.depth = 2, min.bucket = n
+
+- Analysis models:
+
+- **Evaluation criteria**:
+
+  - Type 1 error rate (false-positive)
+
+  - Power
+
+  - Class recovery
+
+  - Cut-point precision
+
+- **Number of replications**: 1,000 datasets per condition.
+
+- **Software and computing environment**: R 4.5.1
+
+## 3. Pilot implementation of current study
+
+- Which condition(s) did you use to run the pilot simulation?
+
+- Whether the pilot replication ran successfully.
+
+- The approximate computation time required to complete one replication.
+
+- The computing environment in which the timing was obtained.
+
+- Any convergence errors, warnings, or other computational problems you encountered.
+
+- Based on this pilot run, provide a rough estimate of the total computing time needed for your full simulation study.
+
+- Whether you plan to modify the number of conditions, number of replica- tions, analysis methods, or computing strategy based on what you learned from the pilot simulation
+
+```{r load_package}
+
+library(semtree)
+library(OpenMx)
+library(MplusTrees)
+library(lavaan)
+library(mvtnorm)
+```
+
+```{r data_generation}
+
+
+```
