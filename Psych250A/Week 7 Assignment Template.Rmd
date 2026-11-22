@@ -1,0 +1,663 @@
+---
+title: "Psych 250a — Week 7 Assignment. Independent-Samples t-Test"
+author: "Seongmin Park"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 3
+    latex_engine: xelatex
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+    toc_depth: 3
+    theme: cosmo
+    highlight: haddock
+header-includes:
+  - \usepackage{fvextra}
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
+  - \fvset{breaklines=true, breakanywhere=true}
+  - \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
+editor_options:
+  chunk_output_type: console
+---
+
+```{r include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  error = TRUE,
+  comment = "",
+  fig.width = 8,
+  fig.height = 5)
+
+options(scipen = 999, width = 80)
+```
+
+# Question 1: Import the Data and Convert Factors
+
+Your code:
+
+```{r}
+library(ggplot2)
+library(summarytools)
+library(psych)
+
+filepath <- "https://raw.githubusercontent.com/craigenders/psych250a/main/data/assignment7.csv"
+
+assign7 <- read.csv(filepath, stringsAsFactors = TRUE)
+
+assign7$Male <- factor(assign7$Male,
+                         levels = c(0, 1),
+                         labels = c("Female", "Male"))
+
+assign7$Drug <- factor(assign7$Drug,
+                       levels = c(0, 1),
+                       labels = c("Placebo", "Medication"))
+
+freq(assign7$Male)
+freq(assign7$Drug)
+```
+
+# Question 2: Descriptive Statistics by Condition
+
+Your code:
+
+```{r}
+describeBy(assign7, group = assign7$Drug)
+```
+
+# Question 3: Predict the Baseline Comparison
+
+Your predictions and reasoning:
+
+If random assignment worked, the only difference across the group would be caused by the medical intervention, ideally. Thus, the two groups' baseline illness severity mean scores would be approximately equal, indicating that the null hypothesis could not be rejected and *p*-value would be far away from 0 (i.e., much larger than 0.05). Similarly, standardized mean difference effect size would be quite small or close to 0.
+
+# Question 4: Baseline *t*-Test and Effect Size
+
+Your code:
+
+```{r}
+results_base <- t.test(SeverityWk0 ~ Drug, data = assign7)
+
+results_base
+cohen.d(SeverityWk0 ~ Drug, data = assign7)
+```
+
+# Question 5: Report the Baseline Comparison
+
+Your passage (no more than two sentences):
+
+The mean difference was approximately 0.09 points (Medication group higher), with a 95% confidence interval for the mean difference that ranged from -0.31 to 0.13. An independent t-test revealed a nonsignificant difference between the two groups at baseline, *t*(177.15) = -0.81, *p* = 0.417, and the standardized mean diﬀerence was just below Cohen’s small eﬀect size benchmark (d = 0.09).
+
+# Question 6: Week 3 *t*-Test and Effect Size
+
+Your code:
+
+```{r}
+results_3weeks <- t.test(SeverityWk3 ~ Drug, data = assign7)
+
+results_3weeks
+cohen.d(SeverityWk3 ~ Drug, data = assign7)
+```
+
+# Question 7: AI Prompt for the Bar Graph
+
+AI's code:
+
+```{r}
+# ggplot2 only
+library(ggplot2)
+
+# Calculate group means and 95% confidence intervals
+summary_df <- aggregate(
+  SeverityWk3 ~ Drug,
+  data = assign7,
+  FUN = function(x) {
+    n <- length(na.omit(x))
+    m <- mean(x, na.rm = TRUE)
+    se <- sd(x, na.rm = TRUE) / sqrt(n)
+    ci <- qt(0.975, df = n - 1) * se
+    c(mean = m, lower = m - ci, upper = m + ci)
+  }
+)
+
+summary_df <- data.frame(
+  Drug  = summary_df$Drug,
+  Mean  = summary_df$SeverityWk3[, "mean"],
+  Lower = summary_df$SeverityWk3[, "lower"],
+  Upper = summary_df$SeverityWk3[, "upper"]
+)
+
+# Publication-ready bar graph
+ggplot(summary_df, aes(x = Drug, y = Mean)) +
+  geom_col(
+    width = 0.6,
+    fill = "white",
+    color = "black",
+    linewidth = 0.8
+  ) +
+  geom_errorbar(
+    aes(ymin = Lower, ymax = Upper),
+    width = 0.15,
+    linewidth = 0.8
+  ) +
+  scale_x_discrete(
+    labels = c("Placebo", "Medication")
+  ) +
+  labs(
+    x = "Treatment Group",
+    y = "Mean Week 3 Illness Severity"
+  ) +
+  #theme_classic(base_family = "Times New Roman"): Rmarkdown cannot knit the file when using Times New Roman here...
+  theme_classic(base_family = "serif") +
+  theme(
+    text = element_text(size = 12),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 11),
+    axis.line = element_line(color = "black"),
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+```
+
+Your description of each layer (one bullet point per layer):
+
+- **Calculate group means and 95% confidence intervals**: By using `aggregate()`, the code computes means, lower limits, and upper limits of 95% CIs for each group. The following `data.frame()` code is renaming the columns in the data frame.
+
+- **Publication-ready bar graph:** This section draws the visualized bar graph with corresponding error bars.
+
+  - `ggplot(summary_df, aes(x = Drug, y = Mean))`: Information about the variables that we wanted to visualize
+
+  - `geom_col()`: Draws the bar graph for each group with the shape and color specification.
+
+  - `geom_errorbar():` Draws the error bar for each group using the values we computed above (Lower, Upper), with the shape specification.
+
+  - `scale_x_discrete()`: Set the values for discrete x scale aesthetics.
+
+  - `labs()`: Label the name of each x- and y-axis
+
+  - `theme_classic()` and `theme()`: Specify the font type, font size, and other aesthetics required for publication.
+
+# Question 8: Report the Results in APA Format
+
+Your APA-style passage:
+
+According to a result of independent-samples t-test, the mean difference was approximately 1.44 points (Medication group lower), with a 95% confidence interval for the mean difference that ranged from 1.11 to 1.77. An independent t-test revealed a significant difference between the two groups at week 3, *t*(177.72) = 8.50, *p* \< .001, and the standardized mean diﬀerence was above Cohen’s large eﬀect size benchmark (d = -0.97), indicating a substantial mean diﬀerence. These results indicate the statistically significant lower illness severeity for the medication group compared to the placebo group at week 3. See Figure 1 that represents the bar graphs and error bars showing the mean difference between the two groups.
+
+# Question 9: AI Prompt for a Within-Group Normality Check
+
+Your chosen method and your rationale:
+
+Based on the AI's explanation, Q-Q plot is the most informative visual method to check within-group normality. By examining the Q-Q plot, we can directly compares observed quantities such as skewness, heavy tails, or even outliers. This is much more straightforward compared to histrograms. However, deciding whether the (approximate) normal assumption has been made still depends on the researcher's subjectivity. In addition, the AI advised that large samples may show tiny deviations that have little practical importance. Despite of those, Q-Q plot is a useful examination tool to check within-group normality assumption with proper visualized graphs.
+
+AI's code:
+
+```{r}
+# Two Q-Q plots side-by-side
+par(mfrow = c(1, 2))
+
+# Placebo group
+qqnorm(
+  assign7$SeverityWk3[assign7$Drug == "Placebo"],
+  main = "Placebo",
+  xlab = "Theoretical Quantiles",
+  ylab = "Sample Quantiles"
+)
+qqline(
+  assign7$SeverityWk3[assign7$Drug == "Placebo"],
+  col = "black",
+  lwd = 2
+)
+
+# Medication group
+qqnorm(
+  assign7$SeverityWk3[assign7$Drug == "Medication"],
+  main = "Medication",
+  xlab = "Theoretical Quantiles",
+  ylab = "Sample Quantiles"
+)
+qqline(
+  assign7$SeverityWk3[assign7$Drug == "Medication"],
+  col = "black",
+  lwd = 2
+)
+```
+
+# Question 10: Assumptions for an Online Supplement
+
+Your supplement paragraph:
+
+According to the descriptive statistics, the variance of illness severity at week 3 of Placebo group is $1.56^2=2.43$, and the variance of illness severity at week 3 of Placebo group is $1.46^2 = 2.13$. There is a slight difference between the variances of two groups; however, the Welch's t-test doesn't assume the homogeneity of variance, but the within-group normality assumption should be made. Based on the q-q plot, which shows the linear alignment along the reference line with a slight deviation at the very bottom left and the upper right, we could confirm that the within-group normality assumption is met. If there were severe nonnormality, there would be biased estimates of standard errors, which would lead to an inflated type I error rate and reduced statistical power.
+
+# Question 11: Interpret the Confidence Interval
+
+Your interpretation of the confidence limits and whether the interval is consistent with the *p*-value:
+
+The lower and upper limits of a confidence interval represent the lowest and highest true population group mean difference between Placebo and Medication group that could have reasonably produced the data. A 95% confidence interval [1.105542, 1.773691] indicates that the lowest true population mean difference that could have reasonably generated our data is 1.105542, and the highest true population mean difference that could have reasonably generated our data is 1.773691. Because this confidence interval doesn't contain 0, our data are unlikely to originate from the null population, where the mean difference is zero. This is consistent with our *p*-value, which indicates how likely the hypothetical samples like our data would be generated from the null population, where the value is substantially lower than 0.05.
+
+# Question 12: Chat Log
+
+```         
+You said:
+
+Please create a graph of group means (mean week 3 illness severity for the medication and placebo groups) as bars, with error bars representing 95% confidence intervals. The graph should be ready for publication in a print journal: black and white, with a white background, custom axis labels, and Times New Roman font.
+
+
+Below is the information of my dataset. These are already prepared.
+
+
+Data frame name: assign7
+Variable names: grouping variable is 'Drug', which is a factor with 0 = 'Placebo', 1 = 'Medication'. Comparing outcome variable is 'SeverityWk3', which is a numeric variable. 
+
+
+You must use ggplot2 package only.
+
+
+Copilot said:
+
+# ggplot2 only
+library(ggplot2)
+ 
+# Calculate group means and 95% confidence intervals
+summary_df <- aggregate(
+  SeverityWk3 ~ Drug,
+  data = assign7,
+  FUN = function(x) {
+    n <- length(na.omit(x))
+    m <- mean(x, na.rm = TRUE)
+    se <- sd(x, na.rm = TRUE) / sqrt(n)
+    ci <- qt(0.975, df = n - 1) * se
+    c(mean = m, lower = m - ci, upper = m + ci)
+  }
+)
+ 
+summary_df <- data.frame(
+  Drug  = summary_df$Drug,
+  Mean  = summary_df$SeverityWk3[, "mean"],
+  Lower = summary_df$SeverityWk3[, "lower"],
+  Upper = summary_df$SeverityWk3[, "upper"]
+)
+ 
+# Publication-ready bar graph
+ggplot(summary_df, aes(x = Drug, y = Mean)) +
+  geom_col(
+    width = 0.6,
+    fill = "white",
+    color = "black",
+    linewidth = 0.8
+  ) +
+  geom_errorbar(
+    aes(ymin = Lower, ymax = Upper),
+    width = 0.15,
+    linewidth = 0.8
+  ) +
+  scale_x_discrete(
+    labels = c("Placebo", "Medication")
+  ) +
+  labs(
+    x = "Treatment Group",
+    y = "Mean Week 3 Illness Severity"
+  ) +
+  theme_classic(base_family = "Times New Roman") +
+  theme(
+    text = element_text(size = 12),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 11),
+    axis.line = element_line(color = "black"),
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+This produces a black-and-white bar graph of the group means with 95% confidence interval error bars, a white background, custom axis labels, and Times New Roman font suitable for a print journal.
+
+You said:
+
+You know, I am performing an independent-samples t-test comparing the medication and placebo groups’ week 3 illness severity scores now. Regarding this, please (1) explain the consequences of violating the normality assumption for the t-test results and (2) describe methods for evaluating within-group normality, along with the pros and cons of each method. You should consider the sample size of my data: Placebo group (n = 110) and Medication group (n = 327).  
+
+Copilot said:
+
+For your independent-samples t-test, the normality assumption applies to the distribution of the outcome (SeverityWk3) within each group (Placebo and Medication), not to the overall sample.
+
+Because your sample sizes are relatively large (Placebo n = 110; Medication n = 327), the practical importance of the normality assumption is somewhat different than it would be in a small-sample study.
+
+1. Consequences of Violating the Normality Assumption
+In theory
+The independent-samples t-test assumes that the outcome variable is normally distributed within each population from which the groups were sampled. This assumption is used to derive the sampling distribution of the test statistic.
+
+In your study
+With n = 110 and n = 327, the t-test is generally considered robust to moderate violations of normality because of the Central Limit Theorem (CLT). The CLT implies that the sampling distribution of the mean becomes approximately normal as sample size increases, even when the underlying scores are not perfectly normal.
+
+Therefore:
+
+Minor to moderate non-normality
+Examples:
+
+Mild skewness
+Mild kurtosis
+Slight asymmetry
+Some departure from a bell-shaped distribution
+Likely consequence: little or no practical effect on the t-test results.
+
+The p-value, confidence interval, and Type I error rate are usually very close to their nominal values.
+
+Severe non-normality
+Examples:
+
+Strong positive or negative skew
+Heavy tails
+Extreme outliers
+Mixtures of distinct subpopulations
+Possible consequences:
+
+Inflated Type I error rate
+The probability of falsely rejecting 
+H
+0
+H 
+0
+​
+  may increase.
+Reduced statistical power
+
+Genuine differences may be harder to detect.
+Biased estimates of standard errors
+
+Confidence intervals may be too narrow or too wide.
+Means become poor summaries
+
+If the distribution is highly skewed, group means may not adequately represent the typical participant.
+What matters most in your sample?
+With 110 and 327 observations, I would be much more concerned about:
+
+Extreme outliers
+Strong skewness
+Unequal variances
+than about small deviations from normality.
+
+In fact, many statisticians would proceed with the t-test even if the normality assumption is formally rejected, provided that:
+
+there are no extreme outliers, and
+the distributions are not grossly non-normal.
+2. Methods for Evaluating Within-Group Normality
+You should assess normality separately for:
+
+Placebo (n = 110)
+Medication (n = 327)
+Method 1: Histograms
+
+
+ggplot(assign7, aes(x = SeverityWk3)) +
+  geom_histogram(color = "black", fill = "white") +
+  facet_wrap(~ Drug)
+Advantages
+Easy to interpret
+Shows skewness
+Shows multimodality
+Shows outliers
+Disadvantages
+Depends on bin width
+Interpretation is subjective
+Large samples often appear non-normal even when deviations are practically unimportant
+Recommendation
+Useful as a first screening tool.
+
+Method 2: Q-Q Plots
+
+
+ggplot(assign7, aes(sample = SeverityWk3)) +
+  stat_qq() +
+  stat_qq_line() +
+  facet_wrap(~ Drug)
+Advantages
+Most informative visual method
+Directly compares observed quantiles to those expected under normality
+Easily identifies:
+skewness
+heavy tails
+outliers
+Disadvantages
+Some subjectivity remains
+Large samples may show tiny deviations that have little practical importance
+Recommendation
+For your sample sizes, Q-Q plots are generally the preferred method.
+
+A nearly straight line indicates acceptable normality.
+
+Method 3: Shapiro-Wilk Test
+
+
+by(assign7$SeverityWk3, assign7$Drug, shapiro.test)
+Null hypothesis
+The data are normally distributed.
+
+Advantages
+Formal statistical test
+Widely reported
+Disadvantages
+For your sample sizes, this is the biggest issue:
+
+Very sensitive in large samples.
+Trivial departures from normality often produce significant results.
+For example:
+
+Distribution looks approximately normal.
+Shapiro-Wilk yields p < .001.
+Researcher incorrectly concludes normality is violated.
+Recommendation
+Use with caution.
+
+For n = 110 and n = 327, significance alone is usually not very informative.
+
+Method 4: Skewness and Kurtosis Statistics
+Using packages such as moments:
+
+
+
+moments::skewness(x)
+moments::kurtosis(x)
+Advantages
+Quantifies shape
+Objective measure
+Disadvantages
+No universally accepted cutoff
+Different textbooks recommend different thresholds
+Typical guidelines:
+
+Statistic   Often considered acceptable
+Skewness    between -2 and +2
+Kurtosis    between -7 and +7
+These are rough guidelines rather than strict rules.
+
+Recommendation
+Useful alongside Q-Q plots.
+
+Method 5: Boxplots
+
+
+ggplot(assign7,
+       aes(x = Drug, y = SeverityWk3)) +
+  geom_boxplot()
+Advantages
+Excellent for identifying outliers
+Easy comparison between groups
+Disadvantages
+Does not directly assess normality
+Recommendation
+Important because outliers often threaten t-tests more than mild non-normality.
+
+What I Would Report for This Study
+Given your sample sizes (110 and 327), the strongest approach is:
+
+Examine Q-Q plots for each group.
+Inspect boxplots for extreme outliers.
+Optionally report Shapiro-Wilk tests, but do not base conclusions solely on them.
+If distributions show only mild departures from normality, proceed with the independent-samples t-test.
+If variances are unequal, use Welch's t-test rather than Student's t-test.
+Example write-up
+Normality was assessed separately within the placebo (n = 110) and medication (n = 327) groups using Q-Q plots and descriptive examination of the distributions. Although minor departures from normality were observed, no substantial skewness, kurtosis, or extreme outliers were evident. Given the large sample sizes, the independent-samples t-test was considered robust to these deviations and was therefore conducted.
+
+For your particular sample sizes, a reviewer would typically place substantially more weight on the visual diagnostics (especially Q-Q plots and outlier assessment) than on whether the Shapiro-Wilk test happens to be statistically significant.
+
+You said:
+
+I think q-q plot is the best option to check the normality. Considering my data
+
+
+Name of the data frame : assign7
+Grouping variable: Drug (0 = Placebo, 1 = Medication) - Use this group labels!!
+Outcome variable: SeverityWk3
+
+
+Could you draw the Q-Q plots, only using base R function and ggplot2, summarytools, or psych if needed?
+
+Copilot said:
+
+Yes. Since you have already decided to assess normality within each group using Q-Q plots, here's a clean approach using only base R and ggplot2.
+
+Option 1. Base R Q-Q Plots (Recommended for Assumption Checking)
+This creates separate Q-Q plots for the Placebo and Medication groups and labels the groups correctly.
+
+
+
+# Set up plotting window
+par(mfrow = c(1, 2))
+ 
+# Placebo group
+qqnorm(assign7$SeverityWk3[assign7$Drug == 0],
+       main = "Placebo",
+       xlab = "Theoretical Quantiles",
+       ylab = "Sample Quantiles")
+qqline(assign7$SeverityWk3[assign7$Drug == 0],
+       col = "black",
+       lwd = 2)
+ 
+# Medication group
+qqnorm(assign7$SeverityWk3[assign7$Drug == 1],
+       main = "Medication",
+       xlab = "Theoretical Quantiles",
+       ylab = "Sample Quantiles")
+qqline(assign7$SeverityWk3[assign7$Drug == 1],
+       col = "black",
+       lwd = 2)
+ 
+# Reset graphics settings
+par(mfrow = c(1, 1))
+Option 2. Publication-Quality Q-Q Plots Using ggplot2
+First create a factor with meaningful labels:
+
+
+
+library(ggplot2)
+ 
+assign7$Drug <- factor(
+  assign7$Drug,
+  levels = c(0, 1),
+  labels = c("Placebo", "Medication")
+)
+ 
+ggplot(assign7, aes(sample = SeverityWk3)) +
+  stat_qq(size = 1.5) +
+  stat_qq_line(linewidth = 0.8) +
+  facet_wrap(~ Drug) +
+  labs(
+    x = "Theoretical Quantiles",
+    y = "Sample Quantiles"
+  ) +
+  theme_classic(base_family = "Times New Roman") +
+  theme(
+    text = element_text(size = 12),
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold"),
+    panel.background = element_rect(fill = "white"),
+    plot.background = element_rect(fill = "white")
+  )
+How to Interpret the Plots
+For your sample sizes (Placebo n = 110; Medication n = 327):
+
+Points closely following the reference line → normality is reasonably satisfied.
+Systematic S-shaped curvature → skewness.
+Strong deviations at the ends (tails) → heavy-tailed distribution or outliers.
+A few isolated points far from the line → potential outliers.
+In your write-up, it would be appropriate to state something like:
+
+Normality of week 3 illness severity scores was assessed separately for the placebo and medication groups using Q-Q plots. Given the relatively large sample sizes (n = 110 and n = 327), visual inspection of the Q-Q plots was emphasized because formal significance tests of normality can be overly sensitive in large samples.
+
+For a journal report, I would generally recommend the ggplot2 version because it produces cleaner, publication-quality figures while still being a standard Q-Q plot.
+
+You said:
+
+You have to keep in mind that the grouping variable 'Drug' is now a factor variable.
+
+Copilot said:
+
+Good catch. If Drug is already a factor, you should not subset using Drug == 0 and Drug == 1 unless you know exactly how the factor is coded internally. It is safer to subset using the factor labels.
+
+Assuming the factor levels are "Placebo" and "Medication", here is the corrected base R code:
+
+
+
+# Two Q-Q plots side-by-side
+par(mfrow = c(1, 2))
+ 
+# Placebo group
+qqnorm(
+  assign7$SeverityWk3[assign7$Drug == "Placebo"],
+  main = "Placebo",
+  xlab = "Theoretical Quantiles",
+  ylab = "Sample Quantiles"
+)
+qqline(
+  assign7$SeverityWk3[assign7$Drug == "Placebo"],
+  col = "black",
+  lwd = 2
+)
+ 
+# Medication group
+qqnorm(
+  assign7$SeverityWk3[assign7$Drug == "Medication"],
+  main = "Medication",
+  xlab = "Theoretical Quantiles",
+  ylab = "Sample Quantiles"
+)
+qqline(
+  assign7$SeverityWk3[assign7$Drug == "Medication"],
+  col = "black",
+  lwd = 2
+)
+ 
+# Reset graphics layout
+par(mfrow = c(1, 1))
+Or, even more robustly:
+
+
+
+levels(assign7$Drug)
+to verify the exact factor labels before plotting.
+
+For a publication-quality ggplot2 version, you no longer need to recode Drug:
+
+
+
+library(ggplot2)
+ 
+ggplot(assign7, aes(sample = SeverityWk3)) +
+  stat_qq(size = 1.5) +
+  stat_qq_line(linewidth = 0.8) +
+  facet_wrap(~ Drug) +
+  labs(
+    x = "Theoretical Quantiles",
+    y = "Sample Quantiles"
+  ) +
+  theme_classic(base_family = "Times New Roman") +
+  theme(
+    text = element_text(size = 12),
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold"),
+    panel.background = element_rect(fill = "white"),
+    plot.background = element_rect(fill = "white")
+  )
+This version will automatically create one Q-Q plot for the Placebo factor level and one for the Medication factor level, making it the cleaner choice for your independent-samples t-test assumption check.
+```
