@@ -11,9 +11,9 @@
 
 <meta name="author" content="Seongmin Park" />
 
-<meta name="date" content="2026-11-18" />
+<meta name="date" content="2026-11-20" />
 
-<title>Psych 258: Final Project Asisgnment 2</title>
+<title>Psych 258: Final Project Assignment 2</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -1412,6 +1412,7 @@ code span.wa { color: #008000; font-weight: bold; }
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
+margin-bottom: 0em;
 }
 .hanging div.csl-entry {
 margin-left:2em;
@@ -1593,77 +1594,495 @@ font-size: 0.95em;
 
 
 
-<h1 class="title toc-ignore">Psych 258: Final Project Asisgnment 2</h1>
+<h1 class="title toc-ignore">Psych 258: Final Project Assignment 2</h1>
 <h4 class="author">Seongmin Park</h4>
-<h4 class="date">November 18, 2026</h4>
+<h4 class="date">November 20, 2026</h4>
 
 </div>
 
 
 <div id="final-methodological-research-question" class="section level2">
 <h2>1. Final methodological research question</h2>
-<p>In this project, I plan to examine the applicability of SEMtree,
-which is a combination of the SEM framework and a machine learning-based
+<p>In this project, I will examine the applicability of SEMtree, which
+is a combination of the SEM framework and a machine learning-based
 decision tree. Despite the well-known advantages of SEMtree for
-investigating unobserved het- erogeneity with a set of covariates, the
+investigating unobserved heterogeneity with a set of covariates, the
 methodological literature is somewhat limited in providing empirical
-evidence to recommend proper guidelines to ap- plied researchers.
+evidence to recommend proper guidelines to applied researchers.
 Specifically, I aim to evaluate the performance of SEMtree in detecting
 interaction effects within a latent growth modeling framework, which is
 highlighted as the main advantage of this method. In addition, by
 comparing several options for the node-splitting methods in the semtree
-package, I will re- examine power, class recovery, and cut point
-precision as an extension of <span class="citation">(Arnold et al.
-2021)</span>.</p>
+package: naive, fair, and score-based methods, I will re-examine type I
+error, power, class recovery, and cut point precision as an extension of
+<span class="citation">(Arnold et al., 2021)</span>. The main
+contribution of this study will be whether SEMtree can capture the
+interaction effect in nonlinear latent growth modeling framework (i.e.,
+quadratic), where not only informative covariates but also noise
+covariates coexist, and which splitting methods would be the most
+appropriate in practice.</p>
 </div>
 <div id="study-design-and-evaluation-criteria" class="section level2">
 <h2>2. Study design and evaluation criteria</h2>
+<p>Given that a considerable number of empirical studies have reported
+quadratic growth, it is reasonable to consider this higher-degree
+polynomial model. In this study, the data were generated from a
+quadratic latent growth model, with 4 time points (0, 2, 4, 6). To
+capture the minimal interaction effect, I specified the two informative
+covariates as targeted node-splitting covariates, which leads to three
+different subpopulation. These three subpopulation model and true
+parameters were adapted from <span class="citation">Enders &amp; Tofighi
+(2008)</span>, where the simulation study using growth mixture models
+was conducted. Quadratic slope variances and covariances were
+constrained at zero. Residual variances for observed variables were
+constrained as constant across time points, but these values are varied
+across the targeted groups and freely estimated. Latent means of
+intercept, linear slope, and quadratic slope were all freely estimated,
+and latent variances and covariances of intercept and linear slope were
+also freely estimated. For a template model in SEMtree, starting values
+for estimation were specified as an average of the true parameters of
+the three groups. While growing trees, I used the
+‘<code>focus.parameters</code>’ option in <em>semtree</em> package to
+mainly focus on the hetereogeneity of latent means of intercept, linear
+slope, and quadratic slope for evaluating splits, given that growth
+mixture models often constrain the variance of latent variables to 0 to
+address the model convergence issues (i.e., latent class growth model)
+<span class="citation">(Jung &amp; Wickrama, 2008)</span>.</p>
+<p>Regarding simulation conditions, this study manipulated sample sizes
+(n = 600 and 2400), cut point locations (balanced and unbalanced), and
+measurement scales of informative covariates X1 and X2 (dichotomous and
+continuous). More specifically, cut point locations were decided by
+partitioning the informative covariates X1 and X2 into 50:50 in balanced
+condition, and 20:80 in unbalanced condition. Combinations of
+measurement scales of the informative covariates were set as
+(continuous, continuous) and (dichotomous, dichotomous). Thus, total
+2*2*2 = 8 conditions were compared. 1,000 replications were replicated
+for every simulation conditions, and node-splitting options (naive,
+fair, and score-based) were compared within each simulation condition.
+Besides, three noise variables (X3: dichotomous, X4: ordinal with
+5-points Likert scale, and X5: continuous) will also be introduced.
+Values of these noise variables were randomly sampled and assigned,
+where the equal proportion was maintained in each category for
+dichotomous (50:50) and ordinal variables (20% each).</p>
+<p>The model performance will be evaluated by statistical power, type I
+error rate (i.e., false-positive rate), class recovery, and cut-point
+precision. Statistical power will be computed as the percentage of trees
+where both informative covariates X1 and X2 are correctly selected. Type
+I error rate will be computed as the percentage of trees where at least
+one of the noise variables were selected. Class recovery will be
+measured by the adjusted Rand Index (ARI), where the value close to 1
+indicates high agreement between the true subpopulations and estimated
+partitions. Regarding cut-point precision, bias and RMSE values will be
+computed. This study will use R 4.5.1 and R package semtree <span class="citation">(Brandmaier et al., 2013)</span> with OpenMx <span class="citation">(Neale et al., 2016)</span>.</p>
 <ul>
-<li>Population/data-generating model:</li>
-</ul>
-<!-- -->
+<li><strong>Population/data-generating model</strong>: Quadratic latent
+growth model from three different subpopulation based on the study of
+<span class="citation">Enders &amp; Tofighi (2008)</span>, to examine
+whether SEMtree works well with nonlinear latent growth model while
+introducing interaction effect.</li>
+<li><strong>Simulation factors and manipulated conditions</strong>:
 <ul>
-<li><p>Simulation factors and manipulated conditions:</p></li>
-<li><p>Fixed conditions:</p></li>
-<li><p>Analysis models:</p></li>
-<li><p>Tuning and model selection:</p></li>
-<li><p>Training and test data:</p></li>
-<li><p>Evaluation criteria:</p></li>
-<li><p>Number of replications:</p></li>
-<li><p>Software and computing environment:</p></li>
+<li><p>[2] Sample size: 600, 2400</p></li>
+<li><p>[2] Cut point location: 50:50 and 20:80</p></li>
+<li><p>[3] Node-splitting options: naive, fair, score-based</p></li>
+<li><p>[2] Measurement scales of node-splitting covariates: (continuous,
+continuous), (dichotomous, bindichotomousry)</p></li>
+</ul></li>
+<li><strong>Fixed conditions</strong>:
+<ul>
+<li><p>(Co)variance of quadratic slopes are fixed at zero.</p></li>
+<li><p>Residual variances are constant across time points.</p></li>
+<li><p>Three noise covariates (dichotomous and ordinal: randomly and
+equally assigned, continuous: normally distributed)</p></li>
+<li><p>max.depth = 2, min.bucket = 10</p></li>
+</ul></li>
+<li><strong>Analysis models</strong>: SEMtree, using a quadratic latent
+growth model as a templete model</li>
+<li><strong>Evaluation criteria</strong>:
+<ul>
+<li><p>Type 1 error rate (false-positive)</p></li>
+<li><p>Power</p></li>
+<li><p>Class recovery (ARI)</p></li>
+<li><p>Cut-point precision</p></li>
+</ul></li>
+<li><strong>Number of replications</strong>: 1,000 datasets per
+condition</li>
+<li><strong>Software and computing environment</strong>: R 4.5.1,
+semtree package with OpenMx</li>
 </ul>
 </div>
 <div id="pilot-implementation-of-current-study" class="section level2">
 <h2>3. Pilot implementation of current study</h2>
-<ul>
-<li><p>Which condition(s) did you use to run the pilot
-simulation?</p></li>
-<li><p>Whether the pilot replication ran successfully.</p></li>
-<li><p>The approximate computation time required to complete one
-replication.</p></li>
-<li><p>The computing environment in which the timing was
-obtained.</p></li>
-<li><p>Any convergence errors, warnings, or other computational problems
-you encountered.</p></li>
-<li><p>Based on this pilot run, provide a rough estimate of the total
-computing time needed for your full simulation study.</p></li>
-<li><p>Whether you plan to modify the number of conditions, number of
-replica- tions, analysis methods, or computing strategy based on what
-you learned from the pilot simulation</p></li>
-</ul>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">summary</span>(cars)</span></code></pre></div>
-<pre><code>##      speed           dist       
-##  Min.   : 4.0   Min.   :  2.00  
-##  1st Qu.:12.0   1st Qu.: 26.00  
-##  Median :15.0   Median : 36.00  
-##  Mean   :15.4   Mean   : 42.98  
-##  3rd Qu.:19.0   3rd Qu.: 56.00  
-##  Max.   :25.0   Max.   :120.00</code></pre>
-<div id="refs" class="references csl-bib-body hanging-indent">
+<p>For the pilot implementation, I conducted the most computationally
+harsh condition to measure how much time would take, where the sample
+size = 600, cut point location = 20:80, and (continuous, continuous)
+measurement scales of node-splitting covariates. I just ran 10
+replications across three different node-splitting options, and the mean
+runtimes of each option are 4min for naive, 2min for fair, and 1.2sec
+for score-based, approximately. I ran this pilot implementation using my
+own laptop without any additional parallel processors, which is the
+slowest option (mine is much slower than my lab computer!). Roughly
+computing, 6min will take for every replication. Since I have to conduct
+1,000*8 = 8,000 replication, it will take 48,000min, which is 800 hours.
+If I keep use my own computer, this whole process will take a month, so
+I will move onto <strong>Hoffman2</strong>.</p>
+<p>During the process, I got some warnings: <em>‘Could not estimate
+constrained/focus model for variable X2. Possibly choosing a suboptimal
+split.’</em> I think this error is quite natural, because this may
+indicate the inappropriateness of using SEMtree under relatively small
+sample size condition.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(semtree)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(OpenMx)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(mvtnorm)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(mclust)</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>Runs <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>N_cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">600</span>, <span class="dv">2400</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>cut_cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;50:50&quot;</span>, <span class="st">&quot;20:80&quot;</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>scale_cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;continuous&quot;</span>, <span class="st">&quot;binary&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>control_naive <span class="ot">&lt;-</span> <span class="fu">semtree.control</span>(<span class="at">method =</span> <span class="st">&quot;naive&quot;</span>, <span class="at">bonferroni =</span> <span class="cn">TRUE</span>, <span class="at">max.depth =</span> <span class="dv">2</span>, <span class="at">min.bucket =</span> <span class="dv">10</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>control_fair <span class="ot">&lt;-</span> <span class="fu">semtree.control</span>(<span class="at">method =</span> <span class="st">&quot;fair&quot;</span>, <span class="at">bonferroni =</span> <span class="cn">TRUE</span>, <span class="at">max.depth =</span> <span class="dv">2</span>, <span class="at">min.bucket =</span> <span class="dv">10</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>control_score <span class="ot">&lt;-</span> <span class="fu">semtree.control</span>(<span class="at">method =</span> <span class="st">&quot;score&quot;</span>, <span class="at">bonferroni =</span> <span class="cn">TRUE</span>, <span class="at">max.depth =</span> <span class="dv">2</span>, <span class="at">min.bucket =</span> <span class="dv">10</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>methods <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">naive =</span> control_naive, <span class="at">fair =</span> control_fair, <span class="at">score =</span> control_score)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>focus_mean <span class="ot">&lt;-</span> <span class="fu">semtree.constraints</span>(<span class="at">focus.parameters =</span> <span class="fu">c</span>(<span class="st">&quot;mI&quot;</span>, <span class="st">&quot;mS&quot;</span>, <span class="st">&quot;mQ&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Population models for quadratic latent growt modelingm based on Enders &amp; Tofighi, 2008</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="do">## M_g1: Low/linear, M_g2: Moderate/Quadratic, M_g3: High/Quadratic</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>m_g1 <span class="ot">&lt;-</span> <span class="fu">mxModel</span>(<span class="at">manifestVars =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>                <span class="at">latentVars =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;RAM&quot;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="fl">0.25</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="st">&quot;residual&quot;</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;unique.pairs&quot;</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">0.50</span>, <span class="fl">0.06</span>, <span class="fl">0.10</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;varI&quot;</span>, <span class="st">&quot;covIS&quot;</span>, <span class="st">&quot;varS&quot;</span>)),</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Intercept&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="dv">1</span>),</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_l&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)),</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_q&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">16</span>, <span class="dv">36</span>)),</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;one&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">1.00</span>, <span class="fl">0.10</span>, <span class="fl">0.00</span>),</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;mI&quot;</span>, <span class="st">&quot;mS&quot;</span>, <span class="st">&quot;mQ&quot;</span>)))</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>m_g2 <span class="ot">&lt;-</span> <span class="fu">mxModel</span>(<span class="at">manifestVars =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>                <span class="at">latentVars =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;RAM&quot;</span>,</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="fl">0.75</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="st">&quot;residual&quot;</span>),</span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;unique.pairs&quot;</span>,</span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">1.50</span>, <span class="fl">0.17</span>, <span class="fl">0.30</span>),</span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;varI&quot;</span>, <span class="st">&quot;covIS&quot;</span>, <span class="st">&quot;varS&quot;</span>)),</span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Intercept&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="dv">1</span>),</span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_l&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)),</span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_q&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">16</span>, <span class="dv">36</span>)),</span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;one&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">2.50</span>, <span class="fl">1.10</span>, <span class="sc">-</span><span class="fl">0.07</span>),</span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;mI&quot;</span>, <span class="st">&quot;mS&quot;</span>, <span class="st">&quot;mQ&quot;</span>)))</span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a>m_g3 <span class="ot">&lt;-</span> <span class="fu">mxModel</span>(<span class="at">manifestVars =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a>                <span class="at">latentVars =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;RAM&quot;</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>,</span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="fl">1.25</span>,</span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="st">&quot;residual&quot;</span>),</span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;unique.pairs&quot;</span>,</span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">2.50</span>, <span class="fl">0.28</span>, <span class="fl">0.50</span>),</span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;varI&quot;</span>, <span class="st">&quot;covIS&quot;</span>, <span class="st">&quot;varS&quot;</span>)),</span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Intercept&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="dv">1</span>),</span>
+<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_l&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)),</span>
+<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_q&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb3-65"><a href="#cb3-65" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">16</span>, <span class="dv">36</span>)),</span>
+<span id="cb3-67"><a href="#cb3-67" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;one&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb3-68"><a href="#cb3-68" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-69"><a href="#cb3-69" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">7.00</span>, <span class="fl">0.35</span>, <span class="sc">-</span><span class="fl">0.03</span>),</span>
+<span id="cb3-70"><a href="#cb3-70" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;mI&quot;</span>, <span class="st">&quot;mS&quot;</span>, <span class="st">&quot;mQ&quot;</span>)))</span>
+<span id="cb3-71"><a href="#cb3-71" tabindex="-1"></a></span>
+<span id="cb3-72"><a href="#cb3-72" tabindex="-1"></a>fe_means_g1 <span class="ot">&lt;-</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> m_g1, <span class="st">&quot;means&quot;</span>)</span>
+<span id="cb3-73"><a href="#cb3-73" tabindex="-1"></a>fe_cov_g1 <span class="ot">&lt;-</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> m_g1, <span class="st">&quot;covariance&quot;</span>)</span>
+<span id="cb3-74"><a href="#cb3-74" tabindex="-1"></a></span>
+<span id="cb3-75"><a href="#cb3-75" tabindex="-1"></a>fe_means_g2 <span class="ot">&lt;-</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> m_g2, <span class="st">&quot;means&quot;</span>)</span>
+<span id="cb3-76"><a href="#cb3-76" tabindex="-1"></a>fe_cov_g2 <span class="ot">&lt;-</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> m_g2, <span class="st">&quot;covariance&quot;</span>)</span>
+<span id="cb3-77"><a href="#cb3-77" tabindex="-1"></a></span>
+<span id="cb3-78"><a href="#cb3-78" tabindex="-1"></a>fe_means_g3 <span class="ot">&lt;-</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> m_g3, <span class="st">&quot;means&quot;</span>)</span>
+<span id="cb3-79"><a href="#cb3-79" tabindex="-1"></a>fe_cov_g3 <span class="ot">&lt;-</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> m_g3, <span class="st">&quot;covariance&quot;</span>)</span>
+<span id="cb3-80"><a href="#cb3-80" tabindex="-1"></a></span>
+<span id="cb3-81"><a href="#cb3-81" tabindex="-1"></a>fe_means <span class="ot">&lt;-</span> <span class="fu">list</span>(fe_means_g1, fe_means_g2, fe_means_g3)</span>
+<span id="cb3-82"><a href="#cb3-82" tabindex="-1"></a>fe_cov <span class="ot">&lt;-</span> <span class="fu">list</span>(fe_cov_g1, fe_cov_g2, fe_cov_g3)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Templete model: use the average values for the starting point</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>m_single <span class="ot">&lt;-</span> <span class="fu">mxModel</span>(<span class="at">manifestVars =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>                <span class="at">latentVars =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;RAM&quot;</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">TRUE</span>, <span class="at">values =</span> <span class="fl">0.75</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="st">&quot;residual&quot;</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>), <span class="at">connect =</span> <span class="st">&quot;unique.pairs&quot;</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>                       <span class="at">arrows =</span> <span class="dv">2</span>, <span class="at">free =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">1.50</span>, <span class="fl">0.17</span>, <span class="fl">0.30</span>),</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;varI&quot;</span>, <span class="st">&quot;covIS&quot;</span>, <span class="st">&quot;varS&quot;</span>)),</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Intercept&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>, <span class="at">values =</span> <span class="dv">1</span>),</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_l&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)),</span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;Slope_q&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>),</span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">16</span>, <span class="dv">36</span>)),</span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>                <span class="fu">mxPath</span>(<span class="at">from =</span> <span class="st">&quot;one&quot;</span>, <span class="at">to =</span> <span class="fu">c</span>(<span class="st">&quot;Intercept&quot;</span>, <span class="st">&quot;Slope_l&quot;</span>, <span class="st">&quot;Slope_q&quot;</span>),</span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a>                       <span class="at">connect =</span> <span class="st">&quot;single&quot;</span>, <span class="at">arrows =</span> <span class="dv">1</span>, <span class="at">free =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="fl">3.50</span>, <span class="fl">0.52</span>, <span class="sc">-</span><span class="fl">0.03</span>),</span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;mI&quot;</span>, <span class="st">&quot;mS&quot;</span>, <span class="st">&quot;mQ&quot;</span>)))</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Functions are based on Arnold et al. (2021)</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>get_F_ML <span class="ot">&lt;-</span> <span class="cf">function</span>(mu_pop, mu_est, Sigma_pop, Sigma_est) {</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">diag</span>(Sigma_pop <span class="sc">%*%</span> <span class="fu">solve</span>(Sigma_est))) <span class="sc">+</span> <span class="fu">log</span>(<span class="fu">det</span>(Sigma_est)) <span class="sc">-</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">det</span>(Sigma_pop)) <span class="sc">-</span> <span class="dv">4</span> <span class="sc">+</span> <span class="fu">t</span>(mu_pop <span class="sc">-</span> mu_est) <span class="sc">%*%</span> <span class="fu">solve</span>(Sigma_est) <span class="sc">%*%</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    (mu_pop <span class="sc">-</span> mu_est)</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>}</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>get_chi2_semtree <span class="ot">&lt;-</span> <span class="cf">function</span>(tree, Data, true_groups, mu_pop, Sigma_pop) {</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  N <span class="ot">&lt;-</span> <span class="fu">nrow</span>(Data)</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  leaf_id <span class="ot">&lt;-</span> semtree<span class="sc">:::</span><span class="fu">getLeafs</span>(<span class="at">tree =</span> tree, <span class="at">data =</span> Data)</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  F_ML <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  counter <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>    leaf_id_G <span class="ot">&lt;-</span> leaf_id[true_groups <span class="sc">==</span> i]</span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>    N_G <span class="ot">&lt;-</span> <span class="fu">table</span>(leaf_id_G)</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>    unique_id_G <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(N_G))</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_along</span>(N_G)) {</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>      node <span class="ot">&lt;-</span> semtree<span class="sc">:::</span><span class="fu">getNodeById</span>(<span class="at">tree =</span> tree, <span class="at">id =</span> unique_id_G[j])</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>      F_ML[counter] <span class="ot">&lt;-</span> (N_G[j] <span class="sc">/</span> N) <span class="sc">*</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>        <span class="fu">get_F_ML</span>(<span class="at">mu_pop =</span> <span class="fu">matrix</span>(mu_pop[[i]], <span class="at">ncol =</span> <span class="dv">1</span>),</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>                 <span class="at">mu_est =</span> <span class="fu">t</span>(<span class="fu">mxGetExpected</span>(<span class="at">model =</span> node<span class="sc">$</span>model, <span class="at">component =</span> <span class="st">&quot;means&quot;</span>)),</span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>                 <span class="at">Sigma_pop =</span> Sigma_pop[[i]],</span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>                 <span class="at">Sigma_est =</span> <span class="fu">mxGetExpected</span>(<span class="at">model =</span> node<span class="sc">$</span>model, <span class="at">component =</span> <span class="st">&quot;covariance&quot;</span>))</span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a>      counter <span class="ot">&lt;-</span> counter <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a>    }</span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a>  }</span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a>  <span class="fu">return</span>((N <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(F_ML))</span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a>}</span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co"># Tree information extraction</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a>extract_tree_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(tree, is_continuous) {</span>
+<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a>  <span class="cf">if</span> (tree<span class="sc">$</span>caption <span class="sc">==</span> <span class="st">&quot;TERMINAL&quot;</span>) {</span>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(</span>
+<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a>      <span class="at">first_split =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a>      <span class="at">second_split =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a>      <span class="at">power_root =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a>      <span class="at">power_full =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a>      <span class="at">noise_split =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a>      <span class="at">overfit =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a>      <span class="at">nr_nodes =</span> <span class="dv">1</span>,</span>
+<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a>      <span class="at">est_c1 =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a>      <span class="at">est_c2 =</span> <span class="cn">NA_real_</span></span>
+<span id="cb5-44"><a href="#cb5-44" tabindex="-1"></a>    ))</span>
+<span id="cb5-45"><a href="#cb5-45" tabindex="-1"></a>  }</span>
+<span id="cb5-46"><a href="#cb5-46" tabindex="-1"></a>  </span>
+<span id="cb5-47"><a href="#cb5-47" tabindex="-1"></a>  nr_nodes <span class="ot">&lt;-</span> semtree<span class="sc">:::</span><span class="fu">getNumNodes</span>(tree)</span>
+<span id="cb5-48"><a href="#cb5-48" tabindex="-1"></a>  first_var <span class="ot">&lt;-</span> tree<span class="sc">$</span>rule<span class="sc">$</span>name</span>
+<span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a>  </span>
+<span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a>  <span class="co"># Inspect immediate children node (depth 2)</span></span>
+<span id="cb5-51"><a href="#cb5-51" tabindex="-1"></a>  left_var  <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(tree<span class="sc">$</span>left_child<span class="sc">$</span>caption <span class="sc">==</span> <span class="st">&quot;TERMINAL&quot;</span>, <span class="cn">NA_character_</span>, tree<span class="sc">$</span>left_child<span class="sc">$</span>rule<span class="sc">$</span>name)</span>
+<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a>  right_var <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(tree<span class="sc">$</span>right_child<span class="sc">$</span>caption <span class="sc">==</span> <span class="st">&quot;TERMINAL&quot;</span>, <span class="cn">NA_character_</span>, tree<span class="sc">$</span>right_child<span class="sc">$</span>rule<span class="sc">$</span>name)</span>
+<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a>  depth2_vars <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">c</span>(left_var, right_var))</span>
+<span id="cb5-54"><a href="#cb5-54" tabindex="-1"></a>  </span>
+<span id="cb5-55"><a href="#cb5-55" tabindex="-1"></a>  <span class="co"># Check all split variable names in tree text for noise splits</span></span>
+<span id="cb5-56"><a href="#cb5-56" tabindex="-1"></a>  tree_text <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">capture.output</span>(tree), <span class="at">collapse =</span> <span class="st">&quot; &quot;</span>)</span>
+<span id="cb5-57"><a href="#cb5-57" tabindex="-1"></a>  has_noise <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">&quot;noise&quot;</span>, tree_text)</span>
+<span id="cb5-58"><a href="#cb5-58" tabindex="-1"></a>  </span>
+<span id="cb5-59"><a href="#cb5-59" tabindex="-1"></a>  <span class="co"># Power definitions:</span></span>
+<span id="cb5-60"><a href="#cb5-60" tabindex="-1"></a>  <span class="co"># power_root: Root split selects X1</span></span>
+<span id="cb5-61"><a href="#cb5-61" tabindex="-1"></a>  <span class="co"># power_full: Root = X1, exactly one depth-2 split on X2, 3 terminal leaves (5 nodes), no noise</span></span>
+<span id="cb5-62"><a href="#cb5-62" tabindex="-1"></a>  power_root <span class="ot">&lt;-</span> (first_var <span class="sc">==</span> <span class="st">&quot;X1&quot;</span>)</span>
+<span id="cb5-63"><a href="#cb5-63" tabindex="-1"></a>  power_full <span class="ot">&lt;-</span> power_root <span class="sc">&amp;&amp;</span></span>
+<span id="cb5-64"><a href="#cb5-64" tabindex="-1"></a>    (<span class="fu">length</span>(depth2_vars) <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">&amp;&amp;</span></span>
+<span id="cb5-65"><a href="#cb5-65" tabindex="-1"></a>    (depth2_vars[<span class="dv">1</span>] <span class="sc">==</span> <span class="st">&quot;X2&quot;</span>) <span class="sc">&amp;&amp;</span></span>
+<span id="cb5-66"><a href="#cb5-66" tabindex="-1"></a>    (nr_nodes <span class="sc">==</span> <span class="dv">5</span>) <span class="sc">&amp;&amp;</span></span>
+<span id="cb5-67"><a href="#cb5-67" tabindex="-1"></a>    <span class="sc">!</span>has_noise</span>
+<span id="cb5-68"><a href="#cb5-68" tabindex="-1"></a>  </span>
+<span id="cb5-69"><a href="#cb5-69" tabindex="-1"></a>  <span class="co"># Overfitting / false extra split: more than 3 leaves (&gt; 5 nodes) or any noise split</span></span>
+<span id="cb5-70"><a href="#cb5-70" tabindex="-1"></a>  overfit <span class="ot">&lt;-</span> (nr_nodes <span class="sc">&gt;</span> <span class="dv">5</span>) <span class="sc">||</span> has_noise</span>
+<span id="cb5-71"><a href="#cb5-71" tabindex="-1"></a>  </span>
+<span id="cb5-72"><a href="#cb5-72" tabindex="-1"></a>  <span class="co"># Cut-point extraction (only numeric for continuous covariates)</span></span>
+<span id="cb5-73"><a href="#cb5-73" tabindex="-1"></a>  est_c1 <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb5-74"><a href="#cb5-74" tabindex="-1"></a>  est_c2 <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb5-75"><a href="#cb5-75" tabindex="-1"></a>  <span class="cf">if</span> (is_continuous) {</span>
+<span id="cb5-76"><a href="#cb5-76" tabindex="-1"></a>    <span class="cf">if</span> (first_var <span class="sc">==</span> <span class="st">&quot;X1&quot;</span>) {</span>
+<span id="cb5-77"><a href="#cb5-77" tabindex="-1"></a>      est_c1 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(tree<span class="sc">$</span>rule<span class="sc">$</span>value)</span>
+<span id="cb5-78"><a href="#cb5-78" tabindex="-1"></a>    }</span>
+<span id="cb5-79"><a href="#cb5-79" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(left_var) <span class="sc">&amp;&amp;</span> left_var <span class="sc">==</span> <span class="st">&quot;X2&quot;</span>) {</span>
+<span id="cb5-80"><a href="#cb5-80" tabindex="-1"></a>      est_c2 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(tree<span class="sc">$</span>left_child<span class="sc">$</span>rule<span class="sc">$</span>value)</span>
+<span id="cb5-81"><a href="#cb5-81" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(right_var) <span class="sc">&amp;&amp;</span> right_var <span class="sc">==</span> <span class="st">&quot;X2&quot;</span>) {</span>
+<span id="cb5-82"><a href="#cb5-82" tabindex="-1"></a>      est_c2 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(tree<span class="sc">$</span>right_child<span class="sc">$</span>rule<span class="sc">$</span>value)</span>
+<span id="cb5-83"><a href="#cb5-83" tabindex="-1"></a>    }</span>
+<span id="cb5-84"><a href="#cb5-84" tabindex="-1"></a>  }</span>
+<span id="cb5-85"><a href="#cb5-85" tabindex="-1"></a>  </span>
+<span id="cb5-86"><a href="#cb5-86" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb5-87"><a href="#cb5-87" tabindex="-1"></a>    <span class="at">first_split  =</span> first_var,</span>
+<span id="cb5-88"><a href="#cb5-88" tabindex="-1"></a>    <span class="at">second_split =</span> <span class="fu">ifelse</span>(<span class="fu">length</span>(depth2_vars) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">paste</span>(depth2_vars, <span class="at">collapse =</span> <span class="st">&quot;+&quot;</span>), <span class="st">&quot;none&quot;</span>),</span>
+<span id="cb5-89"><a href="#cb5-89" tabindex="-1"></a>    <span class="at">power_root   =</span> power_root,</span>
+<span id="cb5-90"><a href="#cb5-90" tabindex="-1"></a>    <span class="at">power_full   =</span> power_full,</span>
+<span id="cb5-91"><a href="#cb5-91" tabindex="-1"></a>    <span class="at">noise_split  =</span> has_noise,</span>
+<span id="cb5-92"><a href="#cb5-92" tabindex="-1"></a>    <span class="at">overfit      =</span> overfit,</span>
+<span id="cb5-93"><a href="#cb5-93" tabindex="-1"></a>    <span class="at">nr_nodes     =</span> nr_nodes,</span>
+<span id="cb5-94"><a href="#cb5-94" tabindex="-1"></a>    <span class="at">est_c1       =</span> est_c1,</span>
+<span id="cb5-95"><a href="#cb5-95" tabindex="-1"></a>    <span class="at">est_c2       =</span> est_c2</span>
+<span id="cb5-96"><a href="#cb5-96" tabindex="-1"></a>  )</span>
+<span id="cb5-97"><a href="#cb5-97" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Pilot simulation</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>pilot_only <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="cf">if</span> (pilot_only) {</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  Runs <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  N_cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">600</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  cut_cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;20:80&quot;</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  scale_cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;continuous&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>}</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>nr_trials <span class="ot">&lt;-</span> <span class="fu">length</span>(Runs) <span class="sc">*</span> <span class="fu">length</span>(N_cond) <span class="sc">*</span> <span class="fu">length</span>(cut_cond) <span class="sc">*</span> <span class="fu">length</span>(scale_cond) <span class="sc">*</span> <span class="fu">length</span>(methods)</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>Results <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>  <span class="at">run          =</span> <span class="fu">integer</span>(nr_trials),</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  <span class="at">N            =</span> <span class="fu">integer</span>(nr_trials),</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>  <span class="at">cutpoint     =</span> <span class="fu">character</span>(nr_trials),</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>  <span class="at">cov_scale    =</span> <span class="fu">character</span>(nr_trials),</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>  <span class="at">test_type    =</span> <span class="fu">character</span>(nr_trials),</span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>  <span class="at">power_root   =</span> <span class="fu">logical</span>(nr_trials),</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>  <span class="at">power_full   =</span> <span class="fu">logical</span>(nr_trials),</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>  <span class="at">noise_split  =</span> <span class="fu">logical</span>(nr_trials),</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>  <span class="at">overfit      =</span> <span class="fu">logical</span>(nr_trials),</span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>  <span class="at">ARI          =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>  <span class="at">fit_tree     =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>  <span class="at">nr_nodes     =</span> <span class="fu">integer</span>(nr_trials),</span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>  <span class="at">first_split  =</span> <span class="fu">character</span>(nr_trials),</span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>  <span class="at">second_split =</span> <span class="fu">character</span>(nr_trials),</span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>  <span class="at">est_c1       =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a>  <span class="at">true_c1      =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a>  <span class="at">est_c2       =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a>  <span class="at">true_c2      =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a>  <span class="at">runtime      =</span> <span class="fu">numeric</span>(nr_trials),</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>counter <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="cf">for</span> (runs <span class="cf">in</span> Runs) {</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="fu">set.seed</span>(runs)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> N_cond) {</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="cf">for</span> (cp <span class="cf">in</span> cut_cond) {</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>      <span class="cf">for</span> (sc <span class="cf">in</span> scale_cond) {</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>        </span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>        <span class="co"># 1. Subgroup size setting</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>        p <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(cp <span class="sc">==</span> <span class="st">&quot;50:50&quot;</span>, <span class="fl">0.50</span>, <span class="fl">0.20</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>        n1 <span class="ot">&lt;-</span> <span class="fu">round</span>(n <span class="sc">*</span> p)             <span class="co"># Group 1 (Class 3): isolated at root split</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>        n_rem <span class="ot">&lt;-</span> n <span class="sc">-</span> n1</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>        n2 <span class="ot">&lt;-</span> <span class="fu">round</span>(n_rem <span class="sc">*</span> p)         <span class="co"># Group 2 (Class 2): second split leaf 1</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>        n3 <span class="ot">&lt;-</span> n_rem <span class="sc">-</span> n2               <span class="co"># Group 3 (Class 1): second split leaf 2</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a>        true_groups <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, n1), <span class="fu">rep</span>(<span class="dv">2</span>, n2), <span class="fu">rep</span>(<span class="dv">3</span>, n3))</span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>        </span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>        <span class="co"># 2. Generate longitudinal observed variables (T0, T2, T4, T6)</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>        Data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">rbind</span>(</span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>          <span class="fu">mvrnorm</span>(<span class="at">n =</span> n1, <span class="at">mu =</span> fe_means[[<span class="dv">1</span>]], <span class="at">Sigma =</span> fe_cov[[<span class="dv">1</span>]]),</span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a>          <span class="fu">mvrnorm</span>(<span class="at">n =</span> n2, <span class="at">mu =</span> fe_means[[<span class="dv">2</span>]], <span class="at">Sigma =</span> fe_cov[[<span class="dv">2</span>]]),</span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a>          <span class="fu">mvrnorm</span>(<span class="at">n =</span> n3, <span class="at">mu =</span> fe_means[[<span class="dv">3</span>]], <span class="at">Sigma =</span> fe_cov[[<span class="dv">3</span>]])</span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a>        ))</span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a>        <span class="fu">colnames</span>(Data) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;T0&quot;</span>, <span class="st">&quot;T2&quot;</span>, <span class="st">&quot;T4&quot;</span>, <span class="st">&quot;T6&quot;</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a>        </span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a>        <span class="co"># 3. Generate informative covariates (X1, X2)</span></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a>        <span class="cf">if</span> (sc <span class="sc">==</span> <span class="st">&quot;continuous&quot;</span>) {</span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a>          X1_s <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">rnorm</span>(n))</span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a>          true_c1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(X1_s[<span class="fu">c</span>(n1, n1 <span class="sc">+</span> <span class="dv">1</span>)])</span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a>          Data<span class="sc">$</span>X1 <span class="ot">&lt;-</span> <span class="fu">c</span>(X1_s[<span class="dv">1</span><span class="sc">:</span>n1], <span class="fu">sample</span>(X1_s[(n1 <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n]))</span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a>          </span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a>          X2_all <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a>          X2_rem <span class="ot">&lt;-</span> <span class="fu">sort</span>(X2_all[(n1 <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n])</span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a>          true_c2 <span class="ot">&lt;-</span> <span class="fu">mean</span>(X2_rem[<span class="fu">c</span>(n2, n2 <span class="sc">+</span> <span class="dv">1</span>)])</span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a>          Data<span class="sc">$</span>X2 <span class="ot">&lt;-</span> <span class="fu">c</span>(X2_all[<span class="dv">1</span><span class="sc">:</span>n1], X2_rem[<span class="dv">1</span><span class="sc">:</span>n2], X2_rem[(n2 <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n_rem])</span>
+<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a>          true_c1 <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a>          true_c2 <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a>          Data<span class="sc">$</span>X1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, n1), <span class="fu">rep</span>(<span class="dv">1</span>, n_rem)))</span>
+<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a>          Data<span class="sc">$</span>X2 <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">times =</span> n1 <span class="sc">/</span> <span class="dv">2</span>)), <span class="fu">rep</span>(<span class="dv">0</span>, n2), <span class="fu">rep</span>(<span class="dv">1</span>, n3)))</span>
+<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a>        }</span>
+<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a>        </span>
+<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a>        <span class="co"># 4. Generate noise covariates (Ramdomly assigned with an equal proportion)</span></span>
+<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a>        Data<span class="sc">$</span>noise_bin  <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">times =</span> n <span class="sc">/</span> <span class="dv">2</span>)))</span>
+<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a>        Data<span class="sc">$</span>noise_ord  <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">times =</span> n <span class="sc">/</span> <span class="dv">6</span>)), <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-45"><a href="#cb7-45" tabindex="-1"></a>        Data<span class="sc">$</span>noise_cont <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="at">n =</span> n, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb7-46"><a href="#cb7-46" tabindex="-1"></a>        </span>
+<span id="cb7-47"><a href="#cb7-47" tabindex="-1"></a>        <span class="co"># 5. Fit base OpenMx model once per dataset</span></span>
+<span id="cb7-48"><a href="#cb7-48" tabindex="-1"></a>        m_sample <span class="ot">&lt;-</span> <span class="fu">mxModel</span>(<span class="at">model =</span> m_single, <span class="fu">mxData</span>(<span class="at">observed =</span> Data, <span class="at">type =</span> <span class="st">&quot;raw&quot;</span>))</span>
+<span id="cb7-49"><a href="#cb7-49" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">mxTryHard</span>(<span class="at">model =</span> m_sample, <span class="at">silent =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-50"><a href="#cb7-50" tabindex="-1"></a>        </span>
+<span id="cb7-51"><a href="#cb7-51" tabindex="-1"></a>        <span class="co"># 6. Fit all 3 split methods</span></span>
+<span id="cb7-52"><a href="#cb7-52" tabindex="-1"></a>        <span class="cf">for</span> (meth_name <span class="cf">in</span> <span class="fu">names</span>(methods)) {</span>
+<span id="cb7-53"><a href="#cb7-53" tabindex="-1"></a>          t_start <span class="ot">&lt;-</span> <span class="fu">Sys.time</span>()</span>
+<span id="cb7-54"><a href="#cb7-54" tabindex="-1"></a>          tree <span class="ot">&lt;-</span> <span class="fu">semtree</span>(<span class="at">model =</span> fit, <span class="at">data =</span> Data,</span>
+<span id="cb7-55"><a href="#cb7-55" tabindex="-1"></a>                          <span class="at">control =</span> methods[[meth_name]], <span class="at">constraints =</span> focus_mean)</span>
+<span id="cb7-56"><a href="#cb7-56" tabindex="-1"></a>          rt <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">difftime</span>(<span class="fu">Sys.time</span>(), t_start, <span class="at">units =</span> <span class="st">&quot;secs&quot;</span>))</span>
+<span id="cb7-57"><a href="#cb7-57" tabindex="-1"></a>          </span>
+<span id="cb7-58"><a href="#cb7-58" tabindex="-1"></a>          info <span class="ot">&lt;-</span> <span class="fu">extract_tree_metrics</span>(tree, <span class="at">is_continuous =</span> (sc <span class="sc">==</span> <span class="st">&quot;continuous&quot;</span>))</span>
+<span id="cb7-59"><a href="#cb7-59" tabindex="-1"></a>          </span>
+<span id="cb7-60"><a href="#cb7-60" tabindex="-1"></a>          Results[counter, ] <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb7-61"><a href="#cb7-61" tabindex="-1"></a>            runs, n, cp, sc, meth_name,</span>
+<span id="cb7-62"><a href="#cb7-62" tabindex="-1"></a>            info<span class="sc">$</span>power_root, info<span class="sc">$</span>power_full, info<span class="sc">$</span>noise_split, info<span class="sc">$</span>overfit,</span>
+<span id="cb7-63"><a href="#cb7-63" tabindex="-1"></a>            <span class="fu">adjustedRandIndex</span>(semtree<span class="sc">:::</span><span class="fu">getLeafs</span>(tree, Data), true_groups),</span>
+<span id="cb7-64"><a href="#cb7-64" tabindex="-1"></a>            <span class="fu">get_chi2_semtree</span>(tree, Data, true_groups, fe_means, fe_cov),</span>
+<span id="cb7-65"><a href="#cb7-65" tabindex="-1"></a>            info<span class="sc">$</span>nr_nodes, info<span class="sc">$</span>first_split, info<span class="sc">$</span>second_split,</span>
+<span id="cb7-66"><a href="#cb7-66" tabindex="-1"></a>            info<span class="sc">$</span>est_c1, true_c1, info<span class="sc">$</span>est_c2, true_c2, rt</span>
+<span id="cb7-67"><a href="#cb7-67" tabindex="-1"></a>          )</span>
+<span id="cb7-68"><a href="#cb7-68" tabindex="-1"></a>          counter <span class="ot">&lt;-</span> counter <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb7-69"><a href="#cb7-69" tabindex="-1"></a>        }</span>
+<span id="cb7-70"><a href="#cb7-70" tabindex="-1"></a>      }</span>
+<span id="cb7-71"><a href="#cb7-71" tabindex="-1"></a>    }</span>
+<span id="cb7-72"><a href="#cb7-72" tabindex="-1"></a>  }</span>
+<span id="cb7-73"><a href="#cb7-73" tabindex="-1"></a>}</span></code></pre></div>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
 <div id="ref-arnold2021" class="csl-entry">
-Arnold, Manuel, Manuel C. Voelkle, and Andreas M. Brandmaier. 2021.
-<span>“Score-Guided Structural Equation Model Trees.”</span>
-<em>Frontiers in Psychology</em> 11 (January). <a href="https://doi.org/10.3389/fpsyg.2020.564403">https://doi.org/10.3389/fpsyg.2020.564403</a>.
+Arnold, M., Voelkle, M. C., &amp; Brandmaier, A. M. (2021). Score-guided
+structural equation model trees. <em>Frontiers in Psychology</em>,
+<em>11</em>. <a href="https://doi.org/10.3389/fpsyg.2020.564403">https://doi.org/10.3389/fpsyg.2020.564403</a>
+</div>
+<div id="ref-brandmaier2013" class="csl-entry">
+Brandmaier, A. M., Oertzen, T. von, McArdle, J. J., &amp; Lindenberger,
+U. (2013). Structural equation model trees. <em>Psychological
+Methods</em>, <em>18</em>(1), 71–86. <a href="https://doi.org/10.1037/a0030001">https://doi.org/10.1037/a0030001</a>
+</div>
+<div id="ref-enders2008" class="csl-entry">
+Enders, C. K., &amp; Tofighi, D. (2008). The impact of misspecifying
+class-specific residual variances in growth mixture models.
+<em>Structural Equation Modeling: A Multidisciplinary Journal</em>,
+<em>15</em>(1), 75–95. <a href="https://doi.org/10.1080/10705510701758281">https://doi.org/10.1080/10705510701758281</a>
+</div>
+<div id="ref-jung2008" class="csl-entry">
+Jung, T., &amp; Wickrama, K. A. S. (2008). An introduction to latent
+class growth analysis and growth mixture modeling. <em>Social and
+Personality Psychology Compass</em>, <em>2</em>(1), 302–317. <a href="https://doi.org/10.1111/j.1751-9004.2007.00054.x">https://doi.org/10.1111/j.1751-9004.2007.00054.x</a>
+</div>
+<div id="ref-neale2016" class="csl-entry">
+Neale, M. C., Hunter, M. D., Pritikin, J. N., Zahery, M., Brick, T. R.,
+Kirkpatrick, R. M., Estabrook, R., Bates, T. C., Maes, H. H., &amp;
+Boker, S. M. (2016). OpenMx 2.0: Extended structural equation and
+statistical modeling. <em>Psychometrika</em>, <em>81</em>(2), 535–549.
+<a href="https://doi.org/10.1007/s11336-014-9435-8">https://doi.org/10.1007/s11336-014-9435-8</a>
 </div>
 </div>
 </div>
