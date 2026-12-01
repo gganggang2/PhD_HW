@@ -1,0 +1,492 @@
+---
+title: "Psych 258: Final Project Assignment 2"
+author: "Seongmin Park"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 3
+    latex_engine: xelatex
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+    toc_depth: 3
+    theme: cosmo
+    highlight: haddock
+header-includes:
+  - \usepackage{fvextra}
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
+  - \fvset{breaklines=true, breakanywhere=true}
+  - \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
+editor_options:
+  chunk_output_type: console
+bibliography: references.bib
+csl: https://www.zotero.org/styles/apa
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## 1. Final methodological research question
+
+In this project, I will examine the applicability of SEMtree, which is a combination of the SEM framework and a machine learning-based decision tree. Despite the well-known advantages of SEMtree for investigating unobserved heterogeneity with a set of covariates, the methodological literature is somewhat limited in providing empirical evidence to recommend proper guidelines to applied researchers. Specifically, I aim to evaluate the performance of SEMtree in detecting interaction effects within a latent growth modeling framework, which is highlighted as the main advantage of this method. In addition, by comparing several options for the node-splitting methods in the semtree package: naive, fair, and score-based methods, I will re-examine type I error, power, class recovery, and cut point precision as an extension of [@arnold2021]. The main contribution of this study will be whether SEMtree can capture the interaction effect in nonlinear latent growth modeling framework (i.e., quadratic), where not only informative covariates but also noise covariates coexist, and which splitting methods would be the most appropriate in practice.
+
+## 2. Study design and evaluation criteria
+
+Given that a considerable number of empirical studies have reported quadratic growth, it is reasonable to consider this higher-degree polynomial model. In this study, the data were generated from a quadratic latent growth model, with 4 time points (0, 2, 4, 6). To capture the minimal interaction effect, I specified the two informative covariates as targeted node-splitting covariates, which leads to three different subpopulation. These three subpopulation model and true parameters were adapted from @enders2008, where the simulation study using growth mixture models was conducted. Quadratic slope variances and covariances were constrained at zero. Residual variances for observed variables were constrained as constant across time points, but these values are varied across the targeted groups and freely estimated. Latent means of intercept, linear slope, and quadratic slope were all freely estimated, and latent variances and covariances of intercept and linear slope were also freely estimated. For a template model in SEMtree, starting values for estimation were specified as an average of the true parameters of the three groups. While growing trees, I used the '`focus.parameters`' option in *semtree* package to mainly focus on the hetereogeneity of latent means of intercept, linear slope, and quadratic slope for evaluating splits, given that growth mixture models often constrain the variance of latent variables to 0 to address the model convergence issues (i.e., latent class growth model) [@jung2008].
+
+Regarding simulation conditions, this study manipulated sample sizes (n = 600 and 2400), cut point locations (balanced and unbalanced), and measurement scales of informative covariates X1 and X2 (dichotomous and continuous). More specifically, cut point locations were decided by partitioning the informative covariates X1 and X2 into 50:50 in balanced condition, and 20:80 in unbalanced condition. Combinations of measurement scales of the informative covariates were set as (continuous, continuous) and (dichotomous, dichotomous). Thus, total 2\*2\*2 = 8 conditions were compared. 1,000 replications were replicated for every simulation conditions, and node-splitting options (naive, fair, and score-based) were compared within each simulation condition. Besides, three noise variables (X3: dichotomous, X4: ordinal with 5-points Likert scale, and X5: continuous) will also be introduced. Values of these noise variables were randomly sampled and assigned, where the equal proportion was maintained in each category for dichotomous (50:50) and ordinal variables (20% each).
+
+The model performance will be evaluated by statistical power, type I error rate (i.e., false-positive rate), class recovery, and cut-point precision. Statistical power will be computed as the percentage of trees where both informative covariates X1 and X2 are correctly selected. Type I error rate will be computed as the percentage of trees where at least one of the noise variables were selected. Class recovery will be measured by the adjusted Rand Index (ARI), where the value close to 1 indicates high agreement between the true subpopulations and estimated partitions. Regarding cut-point precision, bias and RMSE values will be computed. This study will use R 4.5.1 and R package semtree [@brandmaier2013] with OpenMx [@neale2016].
+
+- **Population/data-generating model**: Quadratic latent growth model from three different subpopulation based on the study of @enders2008, to examine whether SEMtree works well with nonlinear latent growth model while introducing interaction effect.
+- **Simulation factors and manipulated conditions**:
+  - [2] Sample size: 600, 2400
+
+  - [2] Cut point location: 50:50 and 20:80
+
+  - [3] Node-splitting options: naive, fair, score-based
+
+  - [2] Measurement scales of node-splitting covariates: (continuous, continuous), (dichotomous, bindichotomousry)
+- **Fixed conditions**:
+  - (Co)variance of quadratic slopes are fixed at zero.
+
+  - Residual variances are constant across time points.
+
+  - Three noise covariates (dichotomous and ordinal: randomly and equally assigned, continuous: normally distributed)
+
+  - max.depth = 2, min.bucket = 10
+- **Analysis models**: SEMtree, using a quadratic latent growth model as a templete model
+- **Evaluation criteria**:
+  - Type 1 error rate (false-positive)
+
+  - Power
+
+  - Class recovery (ARI)
+
+  - Cut-point precision
+- **Number of replications**: 1,000 datasets per condition
+- **Software and computing environment**: R 4.5.1, semtree package with OpenMx
+
+## 3. Pilot implementation of current study
+
+For the pilot implementation, I conducted the most computationally harsh condition to measure how much time would take, where the sample size = 600, cut point location = 20:80, and (continuous, continuous) measurement scales of node-splitting covariates. I just ran 10 replications across three different node-splitting options, and the mean runtimes of each option are 4min for naive, 2min for fair, and 1.2sec for score-based, approximately. I ran this pilot implementation using my own laptop without any additional parallel processors, which is the slowest option (mine is much slower than my lab computer!). Roughly computing, 6min will take for every replication. Since I have to conduct 1,000\*8 = 8,000 replication, it will take 48,000min, which is 800 hours. If I keep use my own computer, this whole process will take a month, so I will move onto **Hoffman2**.
+
+During the process, I got some warnings: *'Could not estimate constrained/focus model for variable X2. Possibly choosing a suboptimal split.'* I think this error is quite natural, because this may indicate the inappropriateness of using SEMtree under relatively small sample size condition.
+
+```{r load_package, eval=FALSE}
+
+library(semtree)
+library(OpenMx)
+library(mvtnorm)
+library(MASS)
+library(mclust)
+library(doParallel)
+```
+
+```{r simulation_condition, eval=FALSE}
+
+Runs <- 1:120
+N_cond <- c(600, 2400)
+cut_cond <- c("50:50", "20:80")
+scale_cond <- c("continuous", "binary")
+
+control_naive <- semtree.control(method = "naive", bonferroni = TRUE, max.depth = 2, min.bucket = 10)
+control_fair <- semtree.control(method = "fair", bonferroni = TRUE, max.depth = 2, min.bucket = 10)
+control_score <- semtree.control(method = "score", bonferroni = TRUE, max.depth = 2, min.bucket = 10)
+methods <- list(naive = control_naive, fair = control_fair, score = control_score)
+focus_mean <- semtree.constraints(focus.parameters = c("mI", "mS", "mQ"))
+```
+
+```{r population_model, eval=FALSE}
+
+# Population models for quadratic latent growt modelingm based on Enders & Tofighi, 2008
+## M_g1: Low/linear, M_g2: Moderate/Quadratic, M_g3: High/Quadratic
+m_g1 <- mxModel(manifestVars = c("T0", "T2", "T4", "T6"),
+                latentVars = c("Intercept", "Slope_l", "Slope_q"),
+                type = "RAM",
+                mxPath(from = c("T0", "T2", "T4", "T6"), connect = "single",
+                       arrows = 2, free = FALSE, values = 0.25,
+                       labels = "residual"),
+                mxPath(from = c("Intercept", "Slope_l"), connect = "unique.pairs",
+                       arrows = 2, free = FALSE,
+                       values = c(0.50, 0.06, 0.10),
+                       labels = c("varI", "covIS", "varS")),
+                mxPath(from = "Intercept", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE, values = 1),
+                mxPath(from = "Slope_l", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 2, 4, 6)),
+                mxPath(from = "Slope_q", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 4, 16, 36)),
+                mxPath(from = "one", to = c("Intercept", "Slope_l", "Slope_q"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(1.00, 0.10, 0.00),
+                       labels = c("mI", "mS", "mQ")))
+
+m_g2 <- mxModel(manifestVars = c("T0", "T2", "T4", "T6"),
+                latentVars = c("Intercept", "Slope_l", "Slope_q"),
+                type = "RAM",
+                mxPath(from = c("T0", "T2", "T4", "T6"), connect = "single",
+                       arrows = 2, free = FALSE, values = 0.75,
+                       labels = "residual"),
+                mxPath(from = c("Intercept", "Slope_l"), connect = "unique.pairs",
+                       arrows = 2, free = FALSE,
+                       values = c(1.50, 0.17, 0.30),
+                       labels = c("varI", "covIS", "varS")),
+                mxPath(from = "Intercept", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE, values = 1),
+                mxPath(from = "Slope_l", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 2, 4, 6)),
+                mxPath(from = "Slope_q", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 4, 16, 36)),
+                mxPath(from = "one", to = c("Intercept", "Slope_l", "Slope_q"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(2.50, 1.10, -0.07),
+                       labels = c("mI", "mS", "mQ")))
+
+m_g3 <- mxModel(manifestVars = c("T0", "T2", "T4", "T6"),
+                latentVars = c("Intercept", "Slope_l", "Slope_q"),
+                type = "RAM",
+                mxPath(from = c("T0", "T2", "T4", "T6"), connect = "single",
+                       arrows = 2, free = FALSE, values = 1.25,
+                       labels = "residual"),
+                mxPath(from = c("Intercept", "Slope_l"), connect = "unique.pairs",
+                       arrows = 2, free = FALSE,
+                       values = c(2.50, 0.28, 0.50),
+                       labels = c("varI", "covIS", "varS")),
+                mxPath(from = "Intercept", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE, values = 1),
+                mxPath(from = "Slope_l", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 2, 4, 6)),
+                mxPath(from = "Slope_q", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 4, 16, 36)),
+                mxPath(from = "one", to = c("Intercept", "Slope_l", "Slope_q"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(7.00, 0.35, -0.03),
+                       labels = c("mI", "mS", "mQ")))
+
+fe_means_g1 <- mxGetExpected(model = m_g1, "means")
+fe_cov_g1 <- mxGetExpected(model = m_g1, "covariance")
+
+fe_means_g2 <- mxGetExpected(model = m_g2, "means")
+fe_cov_g2 <- mxGetExpected(model = m_g2, "covariance")
+
+fe_means_g3 <- mxGetExpected(model = m_g3, "means")
+fe_cov_g3 <- mxGetExpected(model = m_g3, "covariance")
+
+fe_means <- list(fe_means_g1, fe_means_g2, fe_means_g3)
+fe_cov <- list(fe_cov_g1, fe_cov_g2, fe_cov_g3)
+```
+
+```{r template_model, eval=FALSE}
+
+# Templete model: use the average values for the starting point
+
+m_single <- mxModel(manifestVars = c("T0", "T2", "T4", "T6"),
+                latentVars = c("Intercept", "Slope_l", "Slope_q"),
+                type = "RAM",
+                mxPath(from = c("T0", "T2", "T4", "T6"), connect = "single",
+                       arrows = 2, free = TRUE, values = 0.75,
+                       labels = "residual"),
+                mxPath(from = c("Intercept", "Slope_l"), connect = "unique.pairs",
+                       arrows = 2, free = TRUE,
+                       values = c(1.50, 0.17, 0.30),
+                       labels = c("varI", "covIS", "varS")),
+                mxPath(from = "Intercept", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE, values = 1),
+                mxPath(from = "Slope_l", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 2, 4, 6)),
+                mxPath(from = "Slope_q", to = c("T0", "T2", "T4", "T6"),
+                       connect = "single", arrows = 1, free = FALSE,
+                       values = c(0, 4, 16, 36)),
+                mxPath(from = "one", to = c("Intercept", "Slope_l", "Slope_q"),
+                       connect = "single", arrows = 1, free = TRUE,
+                       values = c(3.50, 0.52, -0.03),
+                       labels = c("mI", "mS", "mQ")))
+```
+
+```{r helper_function, eval=FALSE}
+
+# Functions are based on Arnold et al. (2021)
+
+get_F_ML <- function(mu_pop, mu_est, Sigma_pop, Sigma_est) {
+  sum(diag(Sigma_pop %*% solve(Sigma_est))) + log(det(Sigma_est)) -
+    log(det(Sigma_pop)) - 4 + t(mu_pop - mu_est) %*% solve(Sigma_est) %*%
+    (mu_pop - mu_est)
+}
+
+get_chi2_semtree <- function(tree, Data, true_groups, mu_pop, Sigma_pop) {
+  N <- nrow(Data)
+  leaf_id <- semtree:::getLeafs(tree = tree, data = Data)
+  F_ML <- c()
+  counter <- 1
+  for (i in 1:3) {
+    leaf_id_G <- leaf_id[true_groups == i]
+    N_G <- table(leaf_id_G)
+    unique_id_G <- as.numeric(names(N_G))
+    for (j in seq_along(N_G)) {
+      node <- semtree:::getNodeById(tree = tree, id = unique_id_G[j])
+      F_ML[counter] <- (N_G[j] / N) *
+        get_F_ML(mu_pop = matrix(mu_pop[[i]], ncol = 1),
+                 mu_est = t(mxGetExpected(model = node$model, component = "means")),
+                 Sigma_pop = Sigma_pop[[i]],
+                 Sigma_est = mxGetExpected(model = node$model, component = "covariance"))
+      counter <- counter + 1
+    }
+  }
+  return((N - 1) / 2 * sum(F_ML))
+}
+
+# Tree information extraction
+extract_tree_metrics <- function(tree, is_continuous) {
+  if (tree$caption == "TERMINAL") {
+    return(list(
+      first_split = "none",
+      second_split = "none",
+      power_root = FALSE,
+      power_full = FALSE,
+      noise_split = FALSE,
+      overfit = FALSE,
+      nr_nodes = 1,
+      est_c1 = NA_real_,
+      est_c2 = NA_real_
+    ))
+  }
+  
+  nr_nodes <- semtree:::getNumNodes(tree)
+  first_var <- tree$rule$name
+  
+  # Inspect immediate children node (depth 2)
+  left_var  <- ifelse(tree$left_child$caption == "TERMINAL", NA_character_, tree$left_child$rule$name)
+  right_var <- ifelse(tree$right_child$caption == "TERMINAL", NA_character_, tree$right_child$rule$name)
+  depth2_vars <- na.omit(c(left_var, right_var))
+  
+  # Check all split variable names in tree text for noise splits
+  tree_text <- paste(capture.output(tree), collapse = " ")
+  has_noise <- grepl("noise", tree_text)
+  
+  # Power definitions:
+  # power_root: Root split selects X1
+  # power_full: Root = X1, exactly one depth-2 split on X2, 3 terminal leaves (5 nodes), no noise
+  power_root <- (first_var == "X1")
+  power_full <- power_root &&
+    (length(depth2_vars) == 1) &&
+    (depth2_vars[1] == "X2") &&
+    (nr_nodes == 5) &&
+    !has_noise
+  
+  # Overfitting / false extra split: more than 3 leaves (> 5 nodes) or any noise split
+  overfit <- (nr_nodes > 5) || has_noise
+  
+  # Cut-point extraction (only numeric for continuous covariates)
+  est_c1 <- NA_real_
+  est_c2 <- NA_real_
+  if (is_continuous) {
+    if (first_var == "X1") {
+      est_c1 <- as.numeric(tree$rule$value)
+    }
+    if (!is.na(left_var) && left_var == "X2") {
+      est_c2 <- as.numeric(tree$left_child$rule$value)
+    } else if (!is.na(right_var) && right_var == "X2") {
+      est_c2 <- as.numeric(tree$right_child$rule$value)
+    }
+  }
+  
+  list(
+    first_split  = first_var,
+    second_split = ifelse(length(depth2_vars) > 0, paste(depth2_vars, collapse = "+"), "none"),
+    power_root   = power_root,
+    power_full   = power_full,
+    noise_split  = has_noise,
+    overfit      = overfit,
+    nr_nodes     = nr_nodes,
+    est_c1       = est_c1,
+    est_c2       = est_c2
+  )
+}
+```
+
+```{r simulation_store, eval=FALSE}
+
+
+nr_trials <- length(Runs) * length(N_cond) * length(cut_cond) * length(scale_cond) * length(methods)
+
+Results <- data.frame(
+  run          = integer(nr_trials),
+  N            = integer(nr_trials),
+  cutpoint     = character(nr_trials),
+  cov_scale    = character(nr_trials),
+  test_type    = character(nr_trials),
+  power_root   = logical(nr_trials),
+  power_full   = logical(nr_trials),
+  noise_split  = logical(nr_trials),
+  overfit      = logical(nr_trials),
+  ARI          = numeric(nr_trials),
+  fit_tree     = numeric(nr_trials),
+  nr_nodes     = integer(nr_trials),
+  first_split  = character(nr_trials),
+  second_split = character(nr_trials),
+  est_c1       = numeric(nr_trials),
+  true_c1      = numeric(nr_trials),
+  est_c2       = numeric(nr_trials),
+  true_c2      = numeric(nr_trials),
+  runtime      = numeric(nr_trials),
+  stringsAsFactors = FALSE
+)
+
+n_cores <- as.integer(8)
+cl <- makeCluster(n_cores)
+registerDoParallel(cl)
+```
+
+```{r simulation_run, eval=FALSE}
+
+Results <- foreach(
+  runs = Runs,
+  .combine = rbind,
+  .packages = c("MASS", "semtree", "mvtnorm", "OpenMx", "mclust")
+) %dopar% {
+  set.seed(runs)
+  mxOption(NULL, "Number of Threads", 1)
+  # Cluster setting?
+  n_rows_per_run <- length(N_cond) * length(cut_cond) * length(scale_cond) * length(methods)
+  res_list <- vector("list", n_rows_per_run)
+  local_idx <- 1
+  
+  for (n in N_cond) {
+    for (cp in cut_cond) {
+      for (sc in scale_cond) {
+        
+        # 1. Subgroup size setting
+        p <- ifelse(cp == "50:50", 0.50, 0.20)
+        n1 <- round(n * p)             # Group 1 (Class 3): isolated at root split
+        n_rem <- n - n1
+        n2 <- round(n_rem * p)         # Group 2 (Class 2): second split leaf 1
+        n3 <- n_rem - n2               # Group 3 (Class 1): second split leaf 2
+        true_groups <- c(rep(1, n1), rep(2, n2), rep(3, n3))
+        
+        # 2. Generate longitudinal observed variables (T0, T2, T4, T6)
+        Data <- data.frame(rbind(
+          mvrnorm(n = n1, mu = fe_means[[1]], Sigma = fe_cov[[1]]),
+          mvrnorm(n = n2, mu = fe_means[[2]], Sigma = fe_cov[[2]]),
+          mvrnorm(n = n3, mu = fe_means[[3]], Sigma = fe_cov[[3]])
+        ))
+        colnames(Data) <- c("T0", "T2", "T4", "T6")
+        
+        # 3. Generate informative covariates (X1, X2)
+        if (sc == "continuous") {
+          X1_s <- sort(rnorm(n))
+          true_c1 <- mean(X1_s[c(n1, n1 + 1)])
+          Data$X1 <- c(X1_s[1:n1], sample(X1_s[(n1 + 1):n]))
+          
+          X2_all <- rnorm(n)
+          X2_rem <- sort(X2_all[(n1 + 1):n])
+          true_c2 <- mean(X2_rem[c(n2, n2 + 1)])
+          Data$X2 <- c(X2_all[1:n1], X2_rem[1:n2], X2_rem[(n2 + 1):n_rem])
+        } else {
+          true_c1 <- NA_real_
+          true_c2 <- NA_real_
+          Data$X1 <- factor(c(rep(0, n1), rep(1, n_rem)))
+          Data$X2 <- factor(c(sample(rep(0:1, times = n1 / 2)), rep(0, n2), rep(1, n3)))
+        }
+        
+        # 4. Generate noise covariates (Ramdomly assigned with an equal proportion)
+        Data$noise_bin  <- factor(sample(rep(0:1, times = n / 2)))
+        Data$noise_ord  <- factor(sample(rep(1:6, times = n / 6)), ordered = TRUE)
+        Data$noise_cont <- rnorm(n = n, mean = 0, sd = 1)
+        
+        # 5. Fit base OpenMx model once per dataset
+        m_sample <- mxModel(model = m_single, mxData(observed = Data, type = "raw"))
+        fit <- mxTryHard(model = m_sample, silent = TRUE)
+        
+        # 6. Fit all 3 split methods
+        for (meth_name in names(methods)) {
+          t_start <- Sys.time()
+          tree <- semtree(model = fit, data = Data,
+                          control = methods[[meth_name]], constraints = focus_mean)
+          rt <- as.numeric(difftime(Sys.time(), t_start, units = "secs"))
+          
+          info <- extract_tree_metrics(tree, is_continuous = (sc == "continuous"))
+          
+          res_list[[local_idx]] <- data.frame(
+            runs = runs,
+            N = n,
+            cutpoint = cp,
+            cov_scale = sc,
+            method = meth_name,
+            power_root = info$power_root,
+            power_full = info$power_full,
+            noise_split = info$noise_split,
+            overfit = info$overfit,
+            ARI = adjustedRandIndex(semtree:::getLeafs(tree, Data), true_groups),
+            chi2 = get_chi2_semtree(tree, Data, true_groups, fe_means, fe_cov),
+            nr_nodes = info$nr_nodes,
+            first_split = info$first_split,
+            second_split = info$second_split,
+            est_c1 = info$est_c1,
+            true_c1 = true_c1,
+            est_c2 = info$est_c2,
+            true_c2 = true_c2,
+            runtime = rt,
+            stringsAsFactors = FALSE
+          )
+          local_idx <- local_idx + 1
+        }
+      }
+    }
+  }
+  cat(sprintf("[%s] Completed run %d of %d\n", format(Sys.time(), "%H:%M:%S"), runs, max(Runs)),
+      file = "sim_progress.txt", append = TRUE)
+  do.call(rbind, res_list)
+}
+
+stopCluster(cl)
+```
+
+```{r summary_results, eval=FALSE, include=FALSE}
+
+#### Summary Aggregation: Type I Error, Power, ARI, and Cut-Point Precision ####
+summary_table <- do.call(rbind, by(
+  Results,
+  list(Results$N, Results$cutpoint, Results$cov_scale, Results$method),
+  function(df) {
+    # Cut-point errors (only where continuous & cutpoint was estimated)
+    err_c1 <- df$est_c1 - df$true_c1
+    err_c2 <- df$est_c2 - df$true_c2
+    
+    data.frame(
+      N            = df$N[1],
+      cutpoint     = df$cutpoint[1],
+      cov_scale    = df$cov_scale[1],
+      test_type    = df$method[1],
+      Power_Root   = mean(df$power_root),
+      Power_Full   = mean(df$power_full),
+      Type1_Noise  = mean(df$noise_split),  # False positive rate on noise variables
+      Overfit_Rate = mean(df$overfit),      # Extra splits (> 3 leaves) or noise splits
+      Mean_ARI     = mean(df$ARI),
+      SD_ARI       = sd(df$ARI),
+      Mean_Chi2    = mean(df$chi2),
+      Bias_c1      = mean(err_c1, na.rm = TRUE),
+      SD_c1        = sd(df$est_c1, na.rm = TRUE),
+      RMSE_c1      = sqrt(mean(err_c1^2, na.rm = TRUE)),
+      Bias_c2      = mean(err_c2, na.rm = TRUE),
+      SD_c2        = sd(df$est_c2, na.rm = TRUE),
+      RMSE_c2      = sqrt(mean(err_c2^2, na.rm = TRUE)),
+      Mean_Runtime = mean(df$runtime)
+    )
+  }
+))
+
+rownames(summary_table) <- NULL
+print(summary_table, digits = 3)
+```

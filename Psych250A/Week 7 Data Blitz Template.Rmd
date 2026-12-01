@@ -1,0 +1,130 @@
+---
+title: "Week 7 Data Blitz. Independent-Samples t-Test"
+author: "Gareth Yu and Seongmin Park"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+    toc_depth: 2
+    theme: cosmo
+    highlight: haddock
+editor_options:
+  chunk_output_type: console
+knit: (function(input, ...) rmarkdown::render(input, output_file = xfun::with_ext(basename(input), "html"), output_dir = dirname(input)))
+---
+
+```{r include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  error = TRUE,
+  comment = "",
+  fig.width = 8,
+  fig.height = 5)
+
+options(scipen = 999, width = 80)
+```
+
+# 1. Research Question
+
+Do participants who watch videos at normal speed (1.0x) and faster speed (1.5x or 2.5x) differ with respect to immediate recall of learned material?
+
+We believe that faster video speeds will cause worse immediate recall of learned material because they won’t have as much time to encode the material into their memory. Even though, a two tailed test is defensible because we don’t know the true direction of the effect.
+
+# 2. Packages, Data Import, and Factor Conversion
+
+Your code:
+
+```{r}
+library(ggplot2)
+library(summarytools)
+library(psych)
+
+filepath <- "https://raw.githubusercontent.com/craigenders/psych250a/main/data/VideoSpeed.csv"
+
+blitz <- read.csv(filepath, stringsAsFactors = TRUE)
+
+blitz$TwoSpeeds <- factor(blitz$TwoSpeeds,
+                          levels = c(0, 1),
+                          labels = c("1.0x", "1.5x or 2.5x"))
+freq(blitz$TwoSpeeds)
+```
+
+# 3. Descriptive Statistics by Group
+
+Your code:
+
+```{r}
+describeBy(blitz, group = blitz$TwoSpeeds)
+```
+
+# 4. Evaluation of the Mean Difference
+
+The mean score of immediate recall for the normal speed group is 64.93 and the mean score of immediate recall for the faster speed group is 57.75. The difference in group means is consistent with our prediction from Task 1, where the mean value is 7.18 higher for the normal speed group.
+
+# 5. Standard Error
+
+Your code:
+
+```{r}
+results <- t.test(ImmediateRecall ~ TwoSpeeds, data = blitz)
+
+results
+results$stderr
+```
+
+Your explanation of the standard error and how it refines your conclusion from Task 4:
+
+A standard error of a mean difference gives the average sampling error in a mean difference statistics across many hypothetical samples. If the true mean difference is zero, we would expect that the group mean difference would be 2.27 away from zero. This refines our conclusion because the mean difference we see in our sample is three times larger than the standard error, suggesting that it is unlikely to generate our data from the null hypothesis.
+
+# 6. Independent-Samples *t*-Test and Effect Size
+
+Your code:
+
+```{r}
+psych::cohen.d(ImmediateRecall ~ TwoSpeeds, data = blitz)
+```
+
+# 7. Interpretation of the *p*-Value
+
+TYPE YOUR ANSWER HERE
+
+# 8. Interpretation of the Confidence Interval
+
+TYPE YOUR ANSWER HERE
+
+# 9. Welch’s and Student’s *t*-Tests
+
+Your prompt and AI's response:
+
+```         
+PASTE YOUR PROMPT AND AI'S RESPONSE HERE
+```
+
+Your one-paragraph summary:
+
+TYPE YOUR ANSWER HERE
+
+# 10. Within-Group Normality
+
+Your code:
+
+```{r}
+# TYPE YOUR CODE HERE
+```
+
+Your evaluation of within-group normality:
+
+TYPE YOUR ANSWER HERE
+
+# 11. Answer to the Research Question
+
+TYPE YOUR ANSWER HERE
+
+# 12. Reflection on AI
+
+TYPE YOUR ANSWER HERE
