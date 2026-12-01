@@ -1,0 +1,52 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+11/23/2026  12:15 AM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Multilevel Multigroup CFA (Within-level Grouping);
+
+  DATA:
+    FILE IS talis_data_cmp.dat;
+
+  VARIABLE:
+    NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+    USEVARIABLES = se5 se6 se7 se8;
+    CLUSTER = schid;
+    GROUPING = sex (1 = Female 2 = Male);
+
+  ANALYSIS:
+    TYPE = TWOLEVEL;
+    ESTIMATOR = MUML;
+    MITERATIONS = 5000;
+    PROCESS = 4;
+
+  MODEL:
+    %WITHIN%
+      fw BY se5-se8;
+
+    %BETWEEN%
+      fb BY se5-se8;
+
+  OUTPUT:
+    SAMPSTAT STANDARDIZED MODINDICES(10) TECH1;
+
+*** WARNING in ANALYSIS command
+  The MITERATIONS option is not available with this analysis.
+  MITERATIONS will be ignored.
+*** ERROR
+  Cluster ID cannot appear in more than one group.
+  Problem with cluster ID:  3001
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen

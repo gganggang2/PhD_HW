@@ -1,0 +1,26 @@
+TITLE: Multilevel Multigroup CFA (Within-level Grouping);
+
+DATA:
+  FILE IS talis_data_cmp.dat;
+
+VARIABLE:
+  NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+  USEVARIABLES = se5 se6 se7 se8;
+  CLUSTER = schid;
+  GROUPING = sex (1 = Female 2 = Male);
+
+ANALYSIS:
+  TYPE = TWOLEVEL;
+  ESTIMATOR = MUML; 
+
+
+MODEL:
+  %WITHIN%
+    fw BY se5-se8;
+
+  %BETWEEN%
+    fb BY se5-se8;
+
+OUTPUT:
+  SAMPSTAT STANDARDIZED MODINDICES(10) TECH1;

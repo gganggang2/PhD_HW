@@ -20,51 +20,91 @@ knit: (function(input, ...) rmarkdown::render(input, output_file = xfun::with_ex
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Data: TALIS 2018 South Korea
-
-TALIS 2018 South Korea Data (BTGKOR3.sav)
+## Data: TALIS 2018 Korea & Japan
 
 ```{r Data_load}
 
 library(haven)
-talis <- read_sav('/Users/seongminpark/Documents/GitHub/gganggang2.github.io/Personal Project/BTGKORT3.sav')
+library(tidyverse)
 
-talis <- NO_haven(talis)
-talis <- talis |> 
-  mutate(across(where(haven::is.labelled), haven::as_factor))
+talis <- read_sav('/Users/seongminpark/Documents/GitHub/gganggang2.github.io/Personal Project/BTGINTT3.sav')
+talis_ft <- talis |> 
+  filter(CNTRY == "KOR" | CNTRY == "JPN") |> 
+  select(IDSCHOOL, CNTRY, TT3G01, starts_with("TT3G34"))
+talis_data <- talis_ft %>% zap_labels() %>% zap_label
+talis_data <- as.data.frame(talis_data)
 
-talis2 <- talis |> 
-  select(TT3G34A, TT3G34B, TT3G34E, TT3G34G,
-         TT3G01, TT3G03, TT3G11B) |> 
-  mutate(across(c(TT3G01, TT3G03), as.factor))
+# factorize
+talis_data$CNTRY <- as.factor(talis_data$CNTRY)
+talis_data$TT3G01 <- factor(talis_data$TT3G01,
+                           levels = c(1, 2),
+                           labels = c("Female", "Male"))
 
-colnames(talis2) <- c("se1", "se2", "se3", "se4",
-                      "gender", "edu", "exp")
+# Rename
+talis_data <- 
+  rename(talis_data, "schid" = "IDSCHOOL") |> 
+  rename(talis_data, "sex" = "TT3G01") |> 
+  rename(talis_data, "cnt" = "CNTRY")
 
-talis3 <- talis |> 
-  select(TT3G34C, TT3G34J, TT3G34K, TT3G34L,
-         TT3G01, TT3G03, TT3G11B) |> 
-  mutate(across(c(TT3G01, TT3G03), as.factor))
+talis_data <- talis_data |> 
+  rename(sc1 = TT3G34D,
+         sc2 = TT3G34F,
+         sc3 = TT3G34H,
+         sc4 = TT3G34I) |> 
+  rename(sc5 = TT3G34C,
+         sc6 = TT3G34J,
+         sc7 = TT3G34K,
+         sc8 = TT3G34L) |> 
+  rename(sc9 = TT3G34A,
+         sc10 = TT3G34B,
+         sc11 = TT3G34E,
+         sc12 = TT3G34G)
 
-talis2$gender <- factor(talis3$gender, labels = c("male", "female"))
-talis2$edu <- factor(talis3$edu, labels = c("edu1", "edu2", "edu3", "edu4"))
+# Factor to Numeric?
+talis_data$cnt <- as.numeric(talis_data$cnt)
+talis_data$sex <- as.numeric(talis_data$sex)
 
-colnames(talis2) <- c("se1", "se2", "se3", "se4",
-                      "gender", "edu", "exp")
+# SCHID + 1000 for KOR
+talis_data <- talis_data |> 
+  mutate(schid = if_else(cnt == 2, schid + 1000, schid))
 
-talis2_clean <- talis2[complete.cases(talis2), ]
-  
+talis_data <- talis_data |> 
+  select(schid, cnt, sex, all_of(paste0("sc", 1:12)), TT3G34M)
 
+talis_cmp <- talis_data[complete.cases(talis_data), ]
+
+# Complete case : talis_data.dat
+write.table(
+  talis_cmp,
+  file = "talis_data_cmp.dat",
+  sep = "\t",
+  row.names = FALSE,
+  col.names = FALSE,
+  quote = FALSE,
+  na = "-999"
+)
+
+# Missing case for FIML : talis_data_fiml.dat
+write.table(
+  talis_data,
+  file = "talis_data_fiml.dat",
+  sep = "\t",
+  row.names = FALSE,
+  col.names = FALSE,
+  quote = FALSE,
+  na = "-999"
+)
+
+# Lavaan
 talis_sem <- '
   SE =~ se1 + se2 + se3 + se4
   se1 ~~ se2
-  SE ~ gender
+  SE ~ sex
 '
-fit_se <- sem(talis_sem, data = talis2_clean)
+fit_se <- sem(talis_sem, data = talis_data)
 summary(fit_se, fit.measures = T)
 
 # Tree
-
 control_settings <- semtree.control(
   method = "score",        
   max.depth = 2,
@@ -73,7 +113,7 @@ control_settings <- semtree.control(
 
 talis_tree <- semtree(
   model = fit_se, 
-  data = talis2_clean, 
+  data = talis_data, 
   control = control_settings,
   predictors = c("edu", "exp")
 )

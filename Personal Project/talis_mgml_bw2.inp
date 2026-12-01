@@ -1,0 +1,29 @@
+TITLE: Multilevel Multigroup CFA (Between-Level Grouping, v2);
+
+DATA:
+  FILE IS talis_data_cmp.dat;
+
+VARIABLE:
+  NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+  USEVARIABLES = se5 se6 se7 se8;
+  CLUSTER = schid;
+  CLASSES = cb(2);
+  BETWEEN = cb;
+  KNOWNCLASS = cnt (1 = JPN 2 = KOR);
+  AUXILIARY = sex;
+
+ANALYSIS:
+  TYPE = TWOLEVEL MIXTURE;
+
+MODEL:
+  %WITHIN%
+  %OVERALL%
+  fw BY se5-se8;
+  
+  %BETWEEN%
+  %OVERALL%
+  fw BY se5-se8;
+
+OUTPUT:
+  SAMPSTAT STANDARDIZED MODINDICES(10) TECH1;

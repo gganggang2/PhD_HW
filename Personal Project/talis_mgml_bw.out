@@ -1,0 +1,1204 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+11/22/2026  10:55 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Multilevel Multigroup CFA (Between-Level Grouping);
+
+  DATA:
+    FILE IS talis_data_cmp.dat;
+
+  VARIABLE:
+    NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+    USEVARIABLES = se5 se6 se7 se8;
+    CLUSTER = schid;
+    GROUPING = cnt (1 = JPN 2 = KOR);
+    AUXILIARY = sex;
+
+  ANALYSIS:
+    TYPE = TWOLEVEL;
+    ESTIMATOR = ML;
+
+  MODEL:
+    %WITHIN%
+      fw BY se5-se8;
+
+    %BETWEEN%
+      fb BY se5-se8;
+
+  OUTPUT:
+    SAMPSTAT STANDARDIZED MODINDICES(10) TECH1;
+
+
+
+*** WARNING
+  One or more individual-level variables have no variation within a
+  cluster for the following clusters.
+
+    Group JPN
+
+     Variable   Cluster IDs with no within-cluster variation
+
+      SE5         3156
+
+
+    Group KOR
+
+     Variable   Cluster IDs with no within-cluster variation
+
+
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+Multilevel Multigroup CFA (Between-Level Grouping);
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 2
+Number of observations
+   Group JPN                                                  3459
+   Group KOR                                                  2809
+   Total sample size                                          6268
+
+Number of dependent variables                                    4
+Number of independent variables                                  0
+Number of continuous latent variables                            2
+
+Observed dependent variables
+
+  Continuous
+   SE5         SE6         SE7         SE8
+
+Observed auxiliary variables
+   SEX
+
+Continuous latent variables
+   FW          FB
+
+Variables with special functions
+
+  Grouping variable     CNT
+  Cluster variable      SCHID
+
+Estimator                                                       ML
+Information matrix                                        OBSERVED
+Maximum number of iterations                                   100
+Convergence criterion                                    0.100D-05
+Maximum number of EM iterations                                500
+Convergence criteria for the EM algorithm
+  Loglikelihood change                                   0.100D-02
+  Relative loglikelihood change                          0.100D-05
+  Derivative                                             0.100D-03
+Minimum variance                                         0.100D-03
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  talis_data_cmp.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+   Group JPN
+     Number of clusters                        196
+
+     Average cluster size       17.648
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     SE5          0.011      SE6          0.015      SE7          0.012
+     SE8          0.020
+
+
+   Group KOR
+     Number of clusters                        163
+
+     Average cluster size       17.233
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     SE5          0.018      SE6          0.017      SE7          0.016
+     SE8          0.020
+
+
+
+SAMPLE STATISTICS
+
+NOTE:  The sample statistics for within and between refer to the
+       maximum-likelihood estimated within and between covariance
+       matrices, respectively.
+
+
+     ESTIMATED SAMPLE STATISTICS FOR JPN WITHIN
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.434
+ SE6            0.178         0.455
+ SE7            0.237         0.210         0.453
+ SE8            0.220         0.231         0.277         0.504
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.400         1.000
+ SE7            0.533         0.462         1.000
+ SE8            0.470         0.482         0.580         1.000
+
+
+     ESTIMATED SAMPLE STATISTICS FOR JPN BETWEEN
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.559         2.278         2.738         2.533
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.005
+ SE6            0.005         0.007
+ SE7            0.004         0.005         0.005
+ SE8            0.006         0.007         0.004         0.010
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.891         1.000
+ SE7            0.792         0.850         1.000
+ SE8            0.866         0.817         0.489         1.000
+
+
+     ESTIMATED SAMPLE STATISTICS FOR KOR WITHIN
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.425
+ SE6            0.268         0.460
+ SE7            0.233         0.252         0.399
+ SE8            0.245         0.310         0.282         0.458
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.606         1.000
+ SE7            0.567         0.588         1.000
+ SE8            0.556         0.674         0.660         1.000
+
+
+     ESTIMATED SAMPLE STATISTICS FOR KOR BETWEEN
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                3.180         3.009         3.253         3.100
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.008
+ SE6            0.008         0.008
+ SE7            0.007         0.007         0.006
+ SE8            0.008         0.008         0.008         0.009
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.983         1.000
+ SE7            0.948         0.964         1.000
+ SE8            0.897         0.932         0.986         1.000
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS FOR JPN
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SE5                   2.559       0.369       1.000    1.97%       2.000      2.000      3.000
+            3459.000       0.439      -0.359       4.000    7.66%       3.000      3.000
+     SE6                   2.278       0.376       1.000    8.93%       2.000      2.000      2.000
+            3459.000       0.462       0.193       4.000    4.11%       2.000      3.000
+     SE7                   2.739       0.199       1.000    0.90%       2.000      3.000      3.000
+            3459.000       0.458      -0.588       4.000   12.37%       3.000      3.000
+     SE8                   2.533       0.314       1.000    3.99%       2.000      2.000      2.000
+            3459.000       0.514      -0.326       4.000    9.28%       3.000      3.000
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS FOR KOR
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SE5                   3.182      -0.370       1.000    0.75%       3.000      3.000      3.000
+            2809.000       0.432      -0.087       4.000   31.65%       3.000      4.000
+     SE6                   3.011      -0.181       1.000    0.89%       2.000      3.000      3.000
+            2809.000       0.468      -0.367       4.000   23.10%       3.000      4.000
+     SE7                   3.255      -0.426       1.000    0.64%       3.000      3.000      3.000
+            2809.000       0.405       0.029       4.000   35.60%       3.000      4.000
+     SE8                   3.102      -0.272       1.000    0.75%       3.000      3.000      3.000
+            2809.000       0.467      -0.371       4.000   28.23%       3.000      4.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       31
+
+Loglikelihood
+
+          H0 Value                      -21158.142
+          H1 Value                      -21064.420
+
+Information Criteria
+
+          Akaike (AIC)                   42378.284
+          Bayesian (BIC)                 42587.324
+          Sample-Size Adjusted BIC       42488.814
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            187.443
+          Degrees of Freedom                    17
+          P-Value                           0.0000
+
+Chi-Square Contribution From Each Group
+
+          JPN                               72.752
+          KOR                              114.691
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.057
+
+CFI/TLI
+
+          CFI                                0.982
+          TLI                                0.974
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           9294.622
+          Degrees of Freedom                    24
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.026
+          Value for Between                  0.072
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Group JPN
+
+Within Level
+
+ FW       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.086      0.023     48.012      0.000
+    SE7                1.118      0.022     50.358      0.000
+    SE8                1.220      0.024     49.800      0.000
+
+ Variances
+    FW                 0.188      0.008     23.962      0.000
+
+ Residual Variances
+    SE5                0.246      0.007     33.416      0.000
+    SE6                0.270      0.008     33.336      0.000
+    SE7                0.194      0.007     28.612      0.000
+    SE8                0.223      0.008     28.811      0.000
+
+Between Level
+
+ FB       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.175      0.030     39.385      0.000
+    SE7                0.828      0.024     34.015      0.000
+    SE8                0.915      0.027     34.417      0.000
+
+ Means
+    FB                 0.000      0.000    999.000    999.000
+
+ Intercepts
+    SE5                2.559      0.012    210.614      0.000
+    SE6                2.278      0.013    173.266      0.000
+    SE7                2.738      0.012    225.726      0.000
+    SE8                2.532      0.014    187.140      0.000
+
+ Variances
+    FB                 0.004      0.002      1.913      0.056
+
+ Residual Variances
+    SE5                0.000      0.002      0.182      0.855
+    SE6                0.000      0.002      0.203      0.839
+    SE7                0.002      0.002      1.031      0.303
+    SE8                0.004      0.002      1.886      0.059
+
+Group KOR
+
+Within Level
+
+ FW       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.086      0.023     48.012      0.000
+    SE7                1.118      0.022     50.358      0.000
+    SE8                1.220      0.024     49.800      0.000
+
+ Variances
+    FW                 0.216      0.009     23.280      0.000
+
+ Residual Variances
+    SE5                0.209      0.007     30.646      0.000
+    SE6                0.175      0.006     27.622      0.000
+    SE7                0.153      0.006     27.148      0.000
+    SE8                0.141      0.006     23.881      0.000
+
+Between Level
+
+ FB       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.175      0.030     39.385      0.000
+    SE7                0.828      0.024     34.015      0.000
+    SE8                0.915      0.027     34.417      0.000
+
+ Means
+    FB                 0.622      0.019     33.367      0.000
+
+ Intercepts
+    SE5                2.559      0.012    210.614      0.000
+    SE6                2.278      0.013    173.266      0.000
+    SE7                2.738      0.012    225.726      0.000
+    SE8                2.532      0.014    187.140      0.000
+
+ Variances
+    FB                 0.007      0.003      2.765      0.006
+
+ Residual Variances
+    SE5                0.000      0.002      0.225      0.822
+    SE6                0.000      0.002      0.076      0.939
+    SE7                0.000      0.002      0.069      0.945
+    SE8                0.001      0.001      0.438      0.662
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Group JPN
+
+Within Level
+
+ FW       BY
+    SE5                0.658      0.010     63.928      0.000
+    SE6                0.672      0.009     70.738      0.000
+    SE7                0.740      0.010     75.356      0.000
+    SE8                0.747      0.009     80.804      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.566      0.014     41.765      0.000
+    SE6                0.549      0.013     43.006      0.000
+    SE7                0.452      0.015     31.110      0.000
+    SE8                0.443      0.014     32.070      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.957      0.221      4.330      0.000
+    SE6                0.961      0.184      5.217      0.000
+    SE7                0.773      0.172      4.486      0.000
+    SE8                0.665      0.140      4.759      0.000
+
+ Means
+    FB                 0.000      0.000    999.000    999.000
+
+ Intercepts
+    SE5               39.357     12.567      3.132      0.002
+    SE6               29.931      8.604      3.479      0.001
+    SE7               41.041     10.263      3.999      0.000
+    SE8               29.551      5.517      5.357      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.083      0.423      0.197      0.844
+    SE6                0.076      0.354      0.216      0.829
+    SE7                0.403      0.266      1.515      0.130
+    SE8                0.558      0.186      3.009      0.003
+
+Group KOR
+
+Within Level
+
+ FW       BY
+    SE5                0.713      0.010     70.729      0.000
+    SE6                0.770      0.010     79.872      0.000
+    SE7                0.798      0.008     99.212      0.000
+    SE8                0.833      0.008    107.118      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.492      0.014     34.271      0.000
+    SE6                0.407      0.015     27.436      0.000
+    SE7                0.363      0.013     28.209      0.000
+    SE8                0.306      0.013     23.576      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.975      0.109      8.906      0.000
+    SE6                0.993      0.086     11.577      0.000
+    SE7                0.989      0.154      6.411      0.000
+    SE8                0.956      0.095     10.028      0.000
+
+ Means
+    FB                 7.197      1.312      5.484      0.000
+
+ Intercepts
+    SE5               28.850      5.666      5.092      0.000
+    SE6               22.278      4.052      5.498      0.000
+    SE7               37.837      9.100      4.158      0.000
+    SE8               30.605      5.990      5.109      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.050      0.213      0.235      0.815
+    SE6                0.013      0.170      0.077      0.939
+    SE7                0.022      0.305      0.071      0.943
+    SE8                0.087      0.182      0.475      0.635
+
+
+STDY Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Group JPN
+
+Within Level
+
+ FW       BY
+    SE5                0.658      0.010     63.928      0.000
+    SE6                0.672      0.009     70.738      0.000
+    SE7                0.740      0.010     75.356      0.000
+    SE8                0.747      0.009     80.804      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.566      0.014     41.765      0.000
+    SE6                0.549      0.013     43.006      0.000
+    SE7                0.452      0.015     31.110      0.000
+    SE8                0.443      0.014     32.070      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.957      0.221      4.330      0.000
+    SE6                0.961      0.184      5.217      0.000
+    SE7                0.773      0.172      4.486      0.000
+    SE8                0.665      0.140      4.759      0.000
+
+ Means
+    FB                 0.000      0.000    999.000    999.000
+
+ Intercepts
+    SE5               39.357     12.567      3.132      0.002
+    SE6               29.931      8.604      3.479      0.001
+    SE7               41.041     10.263      3.999      0.000
+    SE8               29.551      5.517      5.357      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.083      0.423      0.197      0.844
+    SE6                0.076      0.354      0.216      0.829
+    SE7                0.403      0.266      1.515      0.130
+    SE8                0.558      0.186      3.009      0.003
+
+Group KOR
+
+Within Level
+
+ FW       BY
+    SE5                0.713      0.010     70.729      0.000
+    SE6                0.770      0.010     79.872      0.000
+    SE7                0.798      0.008     99.212      0.000
+    SE8                0.833      0.008    107.118      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.492      0.014     34.271      0.000
+    SE6                0.407      0.015     27.436      0.000
+    SE7                0.363      0.013     28.209      0.000
+    SE8                0.306      0.013     23.576      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.975      0.109      8.906      0.000
+    SE6                0.993      0.086     11.577      0.000
+    SE7                0.989      0.154      6.411      0.000
+    SE8                0.956      0.095     10.028      0.000
+
+ Means
+    FB                 7.197      1.312      5.484      0.000
+
+ Intercepts
+    SE5               28.850      5.666      5.092      0.000
+    SE6               22.278      4.052      5.498      0.000
+    SE7               37.837      9.100      4.158      0.000
+    SE8               30.605      5.990      5.109      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.050      0.213      0.235      0.815
+    SE6                0.013      0.170      0.077      0.939
+    SE7                0.022      0.305      0.071      0.943
+    SE8                0.087      0.182      0.475      0.635
+
+
+STD Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Group JPN
+
+Within Level
+
+ FW       BY
+    SE5                0.434      0.009     47.924      0.000
+    SE6                0.471      0.009     50.509      0.000
+    SE7                0.485      0.009     52.111      0.000
+    SE8                0.529      0.010     53.932      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.246      0.007     33.416      0.000
+    SE6                0.270      0.008     33.336      0.000
+    SE7                0.194      0.007     28.612      0.000
+    SE8                0.223      0.008     28.811      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.062      0.016      3.827      0.000
+    SE6                0.073      0.019      3.833      0.000
+    SE7                0.052      0.014      3.809      0.000
+    SE8                0.057      0.015      3.808      0.000
+
+ Means
+    FB                 0.000      0.000    999.000    999.000
+
+ Intercepts
+    SE5                2.559      0.012    210.614      0.000
+    SE6                2.278      0.013    173.266      0.000
+    SE7                2.738      0.012    225.726      0.000
+    SE8                2.532      0.014    187.140      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.000      0.002      0.182      0.855
+    SE6                0.000      0.002      0.203      0.839
+    SE7                0.002      0.002      1.031      0.303
+    SE8                0.004      0.002      1.886      0.059
+
+Group KOR
+
+Within Level
+
+ FW       BY
+    SE5                0.464      0.010     46.560      0.000
+    SE6                0.504      0.010     48.406      0.000
+    SE7                0.519      0.010     52.865      0.000
+    SE8                0.566      0.010     54.162      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.209      0.007     30.646      0.000
+    SE6                0.175      0.006     27.622      0.000
+    SE7                0.153      0.006     27.148      0.000
+    SE8                0.141      0.006     23.881      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.086      0.016      5.531      0.000
+    SE6                0.102      0.018      5.555      0.000
+    SE7                0.072      0.013      5.518      0.000
+    SE8                0.079      0.014      5.503      0.000
+
+ Means
+    FB                 7.197      1.312      5.484      0.000
+
+ Intercepts
+    SE5                2.559      0.012    210.614      0.000
+    SE6                2.278      0.013    173.266      0.000
+    SE7                2.738      0.012    225.726      0.000
+    SE8                2.532      0.014    187.140      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.000      0.002      0.225      0.822
+    SE6                0.000      0.002      0.076      0.939
+    SE7                0.000      0.002      0.069      0.945
+    SE8                0.001      0.001      0.438      0.662
+
+
+R-SQUARE
+
+Group JPN
+
+Within Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    SE5                0.434      0.014     31.964      0.000
+    SE6                0.451      0.013     35.369      0.000
+    SE7                0.548      0.015     37.678      0.000
+    SE8                0.557      0.014     40.402      0.000
+
+Between Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    SE5                0.917      0.423      2.165      0.030
+    SE6                0.924      0.354      2.609      0.009
+    SE7                0.597      0.266      2.243      0.025
+    SE8                0.442      0.186      2.379      0.017
+
+Group KOR
+
+Within Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    SE5                0.508      0.014     35.364      0.000
+    SE6                0.593      0.015     39.936      0.000
+    SE7                0.637      0.013     49.606      0.000
+    SE8                0.694      0.013     53.559      0.000
+
+Between Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    SE5                0.950      0.213      4.453      0.000
+    SE6                0.987      0.170      5.789      0.000
+    SE7                0.978      0.305      3.206      0.001
+    SE8                0.913      0.182      5.014      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.208E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+MODEL MODIFICATION INDICES
+
+NOTE:  Modification indices for direct effects of observed dependent variables
+regressed on covariates may not be included.  To include these, request
+MODINDICES (ALL).
+
+Minimum M.I. value for printing the modification index    10.000
+
+                                   M.I.     E.P.C.  Std E.P.C.  StdYX E.P.C.
+
+Group JPN
+
+Within Level
+
+BY Statements
+
+FW       BY SE6                   57.899    -0.162     -0.070       -0.100
+FW       BY SE7                   40.193     0.125      0.054        0.082
+
+WITH Statements
+
+SE7      WITH SE5                 40.064     0.035      0.035        0.162
+SE7      WITH SE6                 17.375    -0.025     -0.025       -0.109
+SE8      WITH SE5                 12.561    -0.022     -0.022       -0.092
+SE8      WITH SE7                 10.496     0.021      0.021        0.100
+
+Between Level
+
+Group KOR
+
+Within Level
+
+BY Statements
+
+FW       BY SE6                   57.898     0.108      0.050        0.076
+FW       BY SE7                   40.193    -0.091     -0.042       -0.065
+
+WITH Statements
+
+SE6      WITH SE5                 53.835     0.036      0.036        0.190
+SE7      WITH SE6                 56.405    -0.039     -0.039       -0.236
+SE8      WITH SE5                 65.866    -0.042     -0.042       -0.247
+SE8      WITH SE6                 27.253     0.029      0.029        0.184
+
+Between Level
+
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR JPN WITHIN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              FW
+              ________
+ SE5                0
+ SE6                1
+ SE7                2
+ SE8                3
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5                4
+ SE6                0             5
+ SE7                0             0             6
+ SE8                0             0             0             7
+
+
+           ALPHA
+              FW
+              ________
+                    0
+
+
+           BETA
+              FW
+              ________
+ FW                 0
+
+
+           PSI
+              FW
+              ________
+ FW                 8
+
+
+     PARAMETER SPECIFICATION FOR JPN BETWEEN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    9            10            11            12
+
+
+           LAMBDA
+              FB
+              ________
+ SE5                0
+ SE6               13
+ SE7               14
+ SE8               15
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5               16
+ SE6                0            17
+ SE7                0             0            18
+ SE8                0             0             0            19
+
+
+           ALPHA
+              FB
+              ________
+                    0
+
+
+           BETA
+              FB
+              ________
+ FB                 0
+
+
+           PSI
+              FB
+              ________
+ FB                20
+
+
+     PARAMETER SPECIFICATION FOR KOR WITHIN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              FW
+              ________
+ SE5                0
+ SE6                1
+ SE7                2
+ SE8                3
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5               21
+ SE6                0            22
+ SE7                0             0            23
+ SE8                0             0             0            24
+
+
+           ALPHA
+              FW
+              ________
+                    0
+
+
+           BETA
+              FW
+              ________
+ FW                 0
+
+
+           PSI
+              FW
+              ________
+ FW                25
+
+
+     PARAMETER SPECIFICATION FOR KOR BETWEEN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    9            10            11            12
+
+
+           LAMBDA
+              FB
+              ________
+ SE5                0
+ SE6               13
+ SE7               14
+ SE8               15
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5               26
+ SE6                0            27
+ SE7                0             0            28
+ SE8                0             0             0            29
+
+
+           ALPHA
+              FB
+              ________
+                   30
+
+
+           BETA
+              FB
+              ________
+ FB                 0
+
+
+           PSI
+              FB
+              ________
+ FB                31
+
+
+     STARTING VALUES FOR JPN WITHIN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              FW
+              ________
+ SE5            1.000
+ SE6            1.000
+ SE7            1.000
+ SE8            1.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.220
+ SE6            0.000         0.231
+ SE7            0.000         0.000         0.229
+ SE8            0.000         0.000         0.000         0.257
+
+
+           ALPHA
+              FW
+              ________
+                0.000
+
+
+           BETA
+              FW
+              ________
+ FW             0.000
+
+
+           PSI
+              FW
+              ________
+ FW             0.050
+
+
+     STARTING VALUES FOR JPN BETWEEN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.559         2.278         2.739         2.533
+
+
+           LAMBDA
+              FB
+              ________
+ SE5            1.000
+ SE6            1.000
+ SE7            1.000
+ SE8            1.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.220
+ SE6            0.000         0.231
+ SE7            0.000         0.000         0.229
+ SE8            0.000         0.000         0.000         0.257
+
+
+           ALPHA
+              FB
+              ________
+                0.000
+
+
+           BETA
+              FB
+              ________
+ FB             0.000
+
+
+           PSI
+              FB
+              ________
+ FB             0.050
+
+
+     STARTING VALUES FOR KOR WITHIN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              FW
+              ________
+ SE5            1.000
+ SE6            1.000
+ SE7            1.000
+ SE8            1.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.220
+ SE6            0.000         0.231
+ SE7            0.000         0.000         0.229
+ SE8            0.000         0.000         0.000         0.257
+
+
+           ALPHA
+              FW
+              ________
+                0.000
+
+
+           BETA
+              FW
+              ________
+ FW             0.000
+
+
+           PSI
+              FW
+              ________
+ FW             0.050
+
+
+     STARTING VALUES FOR KOR BETWEEN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.559         2.278         2.739         2.533
+
+
+           LAMBDA
+              FB
+              ________
+ SE5            1.000
+ SE6            1.000
+ SE7            1.000
+ SE8            1.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.220
+ SE6            0.000         0.231
+ SE7            0.000         0.000         0.229
+ SE8            0.000         0.000         0.000         0.257
+
+
+           ALPHA
+              FB
+              ________
+                0.000
+
+
+           BETA
+              FB
+              ________
+ FB             0.000
+
+
+           PSI
+              FB
+              ________
+ FB             0.050
+
+
+     Beginning Time:  22:55:19
+        Ending Time:  22:55:22
+       Elapsed Time:  00:00:03
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen

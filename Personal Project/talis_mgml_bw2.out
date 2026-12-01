@@ -1,0 +1,50 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+11/22/2026  10:46 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Multilevel Multigroup CFA (Between-Level Grouping, v2);
+
+  DATA:
+    FILE IS talis_data_cmp.dat;
+
+  VARIABLE:
+    NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+    USEVARIABLES = se5 se6 se7 se8;
+    CLUSTER = schid;
+    CLASSES = cb(2);
+    BETWEEN = cb;
+    KNOWNCLASS = cnt (1 = JPN 2 = KOR);
+    AUXILIARY = sex;
+
+  ANALYSIS:
+    TYPE = TWOLEVEL MIXTURE;
+
+  MODEL:
+    %WITHIN%
+    %OVERALL%
+    fw BY se5-se8;
+
+    %BETWEEN%
+    %OVERALL%
+    fw BY se5-se8;
+
+  OUTPUT:
+    SAMPSTAT STANDARDIZED MODINDICES(10) TECH1;
+
+*** ERROR in VARIABLE command
+  Unknown class variable in KNOWNCLASS option:  CNT
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen

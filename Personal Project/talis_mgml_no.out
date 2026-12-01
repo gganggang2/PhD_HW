@@ -1,0 +1,672 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+11/22/2026  11:01 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Multilevel Multigroup CFA (No Grouping);
+
+  DATA:
+    FILE IS talis_data_cmp.dat;
+
+  VARIABLE:
+    NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+    USEVARIABLES = se5 se6 se7 se8;
+    CLUSTER = schid;
+    AUXILIARY = sex;
+
+  ANALYSIS:
+    TYPE = TWOLEVEL;
+    ESTIMATOR = ML;
+
+  MODEL:
+    %WITHIN%
+      fw BY se5-se8;
+
+    %BETWEEN%
+      fb BY se5-se8;
+
+  OUTPUT:
+    SAMPSTAT STANDARDIZED MODINDICES(10) TECH1;
+
+
+
+*** WARNING
+  One or more individual-level variables have no variation within a
+  cluster for the following clusters.
+
+     Variable   Cluster IDs with no within-cluster variation
+
+      SE5         3156
+
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+Multilevel Multigroup CFA (No Grouping);
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        6268
+
+Number of dependent variables                                    4
+Number of independent variables                                  0
+Number of continuous latent variables                            2
+
+Observed dependent variables
+
+  Continuous
+   SE5         SE6         SE7         SE8
+
+Observed auxiliary variables
+   SEX
+
+Continuous latent variables
+   FW          FB
+
+Variables with special functions
+
+  Cluster variable      SCHID
+
+Estimator                                                       ML
+Information matrix                                        OBSERVED
+Maximum number of iterations                                   100
+Convergence criterion                                    0.100D-05
+Maximum number of EM iterations                                500
+Convergence criteria for the EM algorithm
+  Loglikelihood change                                   0.100D-02
+  Relative loglikelihood change                          0.100D-05
+  Derivative                                             0.100D-03
+Minimum variance                                         0.100D-03
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  talis_data_cmp.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of clusters                        359
+
+     Average cluster size       17.460
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     SE5          0.191      SE6          0.232      SE7          0.141
+     SE8          0.155
+
+
+
+SAMPLE STATISTICS
+
+NOTE:  The sample statistics for within and between refer to the
+       maximum-likelihood estimated within and between covariance
+       matrices, respectively.
+
+
+     ESTIMATED SAMPLE STATISTICS FOR WITHIN
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.430
+ SE6            0.218         0.458
+ SE7            0.235         0.229         0.429
+ SE8            0.231         0.266         0.279         0.484
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.492         1.000
+ SE7            0.546         0.516         1.000
+ SE8            0.507         0.565         0.613         1.000
+
+
+     ESTIMATED SAMPLE STATISTICS FOR BETWEEN
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.837         2.605         2.969         2.787
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.101
+ SE6            0.118         0.139
+ SE7            0.084         0.099         0.071
+ SE8            0.094         0.110         0.078         0.089
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.997         1.000
+ SE7            0.997         0.996         1.000
+ SE8            0.987         0.987         0.979         1.000
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SE5                   2.839       0.039       1.000    1.42%       2.000      3.000      3.000
+            6268.000       0.532      -0.688       4.000   18.41%       3.000      3.000
+     SE6                   2.607       0.114       1.000    5.33%       2.000      2.000      3.000
+            6268.000       0.598      -0.490       4.000   12.62%       3.000      3.000
+     SE7                   2.970      -0.090       1.000    0.78%       2.000      3.000      3.000
+            6268.000       0.500      -0.648       4.000   22.78%       3.000      4.000
+     SE8                   2.788       0.022       1.000    2.54%       2.000      3.000      3.000
+            6268.000       0.573      -0.643       4.000   17.77%       3.000      3.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       20
+
+Loglikelihood
+
+          H0 Value                      -21593.168
+          H1 Value                      -21557.756
+
+Information Criteria
+
+          Akaike (AIC)                   43226.335
+          Bayesian (BIC)                 43361.199
+          Sample-Size Adjusted BIC       43297.645
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                             70.823
+          Degrees of Freedom                     4
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.052
+
+CFI/TLI
+
+          CFI                                0.993
+          TLI                                0.980
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          10211.864
+          Degrees of Freedom                    12
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.015
+          Value for Between                  0.002
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.060      0.023     45.412      0.000
+    SE7                1.134      0.023     49.361      0.000
+    SE8                1.217      0.025     47.890      0.000
+
+ Variances
+    FW                 0.200      0.007     27.309      0.000
+
+ Residual Variances
+    SE5                0.230      0.005     44.273      0.000
+    SE6                0.233      0.005     43.103      0.000
+    SE7                0.172      0.005     36.750      0.000
+    SE8                0.187      0.005     35.753      0.000
+
+Between Level
+
+ FB       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.169      0.033     34.971      0.000
+    SE7                0.831      0.026     32.224      0.000
+    SE8                0.924      0.029     31.954      0.000
+
+ Intercepts
+    SE5                2.837      0.019    150.566      0.000
+    SE6                2.605      0.022    120.895      0.000
+    SE7                2.969      0.016    181.614      0.000
+    SE8                2.787      0.018    153.918      0.000
+
+ Variances
+    FB                 0.101      0.010     10.654      0.000
+
+ Residual Variances
+    SE5                0.000      0.001      0.274      0.784
+    SE6                0.001      0.002      0.296      0.767
+    SE7                0.001      0.001      0.551      0.581
+    SE8                0.002      0.001      1.818      0.069
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    SE5                0.682      0.009     78.935      0.000
+    SE6                0.701      0.008     83.712      0.000
+    SE7                0.774      0.007    105.265      0.000
+    SE8                0.783      0.007    108.305      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.534      0.012     45.275      0.000
+    SE6                0.509      0.012     43.321      0.000
+    SE7                0.401      0.011     35.199      0.000
+    SE8                0.387      0.011     34.144      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.998      0.007    138.700      0.000
+    SE6                0.998      0.006    155.025      0.000
+    SE7                0.996      0.008    125.856      0.000
+    SE8                0.987      0.007    134.211      0.000
+
+ Intercepts
+    SE5                8.897      0.420     21.194      0.000
+    SE6                6.990      0.318     22.005      0.000
+    SE7               11.180      0.568     19.701      0.000
+    SE8                9.347      0.462     20.238      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.004      0.014      0.275      0.784
+    SE6                0.004      0.013      0.296      0.767
+    SE7                0.009      0.016      0.555      0.579
+    SE8                0.026      0.015      1.827      0.068
+
+
+STDY Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    SE5                0.682      0.009     78.935      0.000
+    SE6                0.701      0.008     83.712      0.000
+    SE7                0.774      0.007    105.265      0.000
+    SE8                0.783      0.007    108.305      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.534      0.012     45.275      0.000
+    SE6                0.509      0.012     43.321      0.000
+    SE7                0.401      0.011     35.199      0.000
+    SE8                0.387      0.011     34.144      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.998      0.007    138.700      0.000
+    SE6                0.998      0.006    155.025      0.000
+    SE7                0.996      0.008    125.856      0.000
+    SE8                0.987      0.007    134.211      0.000
+
+ Intercepts
+    SE5                8.897      0.420     21.194      0.000
+    SE6                6.990      0.318     22.005      0.000
+    SE7               11.180      0.568     19.701      0.000
+    SE8                9.347      0.462     20.238      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.004      0.014      0.275      0.784
+    SE6                0.004      0.013      0.296      0.767
+    SE7                0.009      0.016      0.555      0.579
+    SE8                0.026      0.015      1.827      0.068
+
+
+STD Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ FW       BY
+    SE5                0.447      0.008     54.619      0.000
+    SE6                0.474      0.008     56.508      0.000
+    SE7                0.507      0.008     64.290      0.000
+    SE8                0.545      0.008     65.329      0.000
+
+ Variances
+    FW                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.230      0.005     44.273      0.000
+    SE6                0.233      0.005     43.103      0.000
+    SE7                0.172      0.005     36.750      0.000
+    SE8                0.187      0.005     35.753      0.000
+
+Between Level
+
+ FB       BY
+    SE5                0.318      0.015     21.309      0.000
+    SE6                0.372      0.017     22.164      0.000
+    SE7                0.264      0.013     19.817      0.000
+    SE8                0.294      0.015     19.993      0.000
+
+ Intercepts
+    SE5                2.837      0.019    150.566      0.000
+    SE6                2.605      0.022    120.895      0.000
+    SE7                2.969      0.016    181.614      0.000
+    SE8                2.787      0.018    153.918      0.000
+
+ Variances
+    FB                 1.000      0.000    999.000    999.000
+
+ Residual Variances
+    SE5                0.000      0.001      0.274      0.784
+    SE6                0.001      0.002      0.296      0.767
+    SE7                0.001      0.001      0.551      0.581
+    SE8                0.002      0.001      1.818      0.069
+
+
+R-SQUARE
+
+Within Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    SE5                0.466      0.012     39.468      0.000
+    SE6                0.491      0.012     41.856      0.000
+    SE7                0.599      0.011     52.633      0.000
+    SE8                0.613      0.011     54.152      0.000
+
+Between Level
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    SE5                0.996      0.014     69.350      0.000
+    SE6                0.996      0.013     77.512      0.000
+    SE7                0.991      0.016     62.928      0.000
+    SE8                0.974      0.015     67.105      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.260E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+MODEL MODIFICATION INDICES
+
+NOTE:  Modification indices for direct effects of observed dependent variables
+regressed on covariates may not be included.  To include these, request
+MODINDICES (ALL).
+
+Minimum M.I. value for printing the modification index    10.000
+
+                                   M.I.     E.P.C.  Std E.P.C.  StdYX E.P.C.
+
+Within Level
+
+WITH Statements
+
+SE7      WITH SE5                 28.973     0.023      0.023        0.115
+SE7      WITH SE6                 65.665    -0.036     -0.036       -0.182
+SE8      WITH SE5                 65.663    -0.037     -0.037       -0.178
+SE8      WITH SE6                 28.974     0.026      0.026        0.125
+
+Between Level
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR WITHIN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              FW
+              ________
+ SE5                0
+ SE6                1
+ SE7                2
+ SE8                3
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5                4
+ SE6                0             5
+ SE7                0             0             6
+ SE8                0             0             0             7
+
+
+           ALPHA
+              FW
+              ________
+                    0
+
+
+           BETA
+              FW
+              ________
+ FW                 0
+
+
+           PSI
+              FW
+              ________
+ FW                 8
+
+
+     PARAMETER SPECIFICATION FOR BETWEEN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    9            10            11            12
+
+
+           LAMBDA
+              FB
+              ________
+ SE5                0
+ SE6               13
+ SE7               14
+ SE8               15
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5               16
+ SE6                0            17
+ SE7                0             0            18
+ SE8                0             0             0            19
+
+
+           ALPHA
+              FB
+              ________
+                    0
+
+
+           BETA
+              FB
+              ________
+ FB                 0
+
+
+           PSI
+              FB
+              ________
+ FB                20
+
+
+     STARTING VALUES FOR WITHIN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              FW
+              ________
+ SE5            1.000
+ SE6            1.000
+ SE7            1.000
+ SE8            1.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.266
+ SE6            0.000         0.299
+ SE7            0.000         0.000         0.250
+ SE8            0.000         0.000         0.000         0.287
+
+
+           ALPHA
+              FW
+              ________
+                0.000
+
+
+           BETA
+              FW
+              ________
+ FW             0.000
+
+
+           PSI
+              FW
+              ________
+ FW             0.050
+
+
+     STARTING VALUES FOR BETWEEN
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.839         2.607         2.970         2.788
+
+
+           LAMBDA
+              FB
+              ________
+ SE5            1.000
+ SE6            1.000
+ SE7            1.000
+ SE8            1.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.266
+ SE6            0.000         0.299
+ SE7            0.000         0.000         0.250
+ SE8            0.000         0.000         0.000         0.287
+
+
+           ALPHA
+              FB
+              ________
+                0.000
+
+
+           BETA
+              FB
+              ________
+ FB             0.000
+
+
+           PSI
+              FB
+              ________
+ FB             0.050
+
+
+     Beginning Time:  23:01:44
+        Ending Time:  23:01:46
+       Elapsed Time:  00:00:02
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen
