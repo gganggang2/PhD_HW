@@ -1,0 +1,47 @@
+TITLE: Multilevel Multigroup CFA H2 (cor = 1) (Within-Level Grouping via KNOWNCLASS);
+
+DATA:
+  FILE IS talis_data_cmp.dat;
+
+VARIABLE:
+  NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+  USEVARIABLES = se5 se6 se7 se8;
+  CLUSTER = schid;
+  CLASSES = c(2);
+  KNOWNCLASS = c(sex = 1 2);
+
+ANALYSIS:
+  TYPE = TWOLEVEL MIXTURE;
+  ESTIMATOR = ML;
+  PROCESS = 4;
+  ! ALGORITHM = INTEGRATION;
+
+MODEL:
+  %WITHIN%
+    %OVERALL%
+      fw BY se5@1
+      se6-se8 (lam2-lam4);
+
+    %c#1%
+      fw*1;
+
+    %c#2%
+      fw*1;
+
+  %BETWEEN%
+    %OVERALL%
+      fb BY se5@1
+      se6-se8 (lam2-lam4);
+      fb@0;
+      e by fb; e@1; [e@0];
+      
+    %c#1%
+      [fb@0]; e by fb*1;
+
+    %c#2%
+      [fb*0]; e by fb*1;
+
+
+OUTPUT:
+  SAMPSTAT TECH1 TECH8;

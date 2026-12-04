@@ -1,0 +1,17 @@
+TITLE: Multilevel Multigroup CFA Model H4 (Within-Level Grouping via KNOWNCLASS);
+
+DATA:
+  FILE IS talis_data_cmp.dat;
+
+VARIABLE:
+  NAMES ARE schid cnt sex se1-se12 TT3G34M;
+  USEVARIABLES = sex;
+  CATEGORICAL = sex;
+  
+ANALYSIS:
+  ESTIMATOR = ML;
+
+MODEL:
+  [sex$1];
+  
+OUTPUT: sampstat;

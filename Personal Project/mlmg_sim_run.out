@@ -1,0 +1,258 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+11/30/2026  11:21 PM
+
+INPUT INSTRUCTIONS
+
+  variable: names are y g cl;
+  classes = c(2);
+  knownclass = c (g = 1 2);
+  cluster=cl;
+
+  data: file=ex2.dat;
+  analysis: type = twolevel mixture;
+  model: ! asterisk(*) indicates the starting point. Starts with the 'population value'.
+  %within%
+  %overall%
+  [c#1*0];
+
+  %c#1%
+  y*1.1;
+
+  %c#2%
+  y*0.6;
+
+  %between%
+  %overall%
+  e1 by y@0;
+  e2 by y@0;
+  [e1@0 e2@0];
+  y@0;
+  e1*0.3;
+  e2*0.4;
+  e1 with e2*0.2;
+
+  %c#1%
+  [y*-1];
+  e1 by y@1;
+
+  %c#2%
+  [y*0.5];
+  e2 by y@1;
+
+
+
+INPUT READING TERMINATED NORMALLY
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                       10000
+
+Number of dependent variables                                    1
+Number of independent variables                                  0
+Number of continuous latent variables                            2
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   Y
+
+Continuous latent variables
+   E1          E2
+
+Categorical latent variables
+   C
+
+  Knownclass            C
+
+Variables with special functions
+
+  Cluster variable      CL
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-02
+    Relative loglikelihood change                        0.100D-05
+    Derivative                                           0.100D-02
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-02
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-02
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Optimization algorithm                                         EMA
+Integration Specifications
+  Type                                                    STANDARD
+  Number of integration points                                  15
+  Dimensions of numerical integration                            2
+  Adaptive quadrature                                           ON
+Cholesky                                                       OFF
+
+Input data file(s)
+  ex2.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of clusters                        500
+
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     Y                    -0.277      -0.198      -5.710    0.01%      -1.433     -0.570     -0.208
+           10000.000       1.748      -0.253       3.806    0.01%       0.143      0.884
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                        8
+
+Loglikelihood
+
+          H0 Value                      -20800.820
+          H0 Scaling Correction Factor      1.0080
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   41617.640
+          Bayesian (BIC)                 41675.323
+          Sample-Size Adjusted BIC       41649.900
+            (n* = (n + 2) / 24)
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+Latent Class 1 (1)
+
+ Variances
+    Y                  1.092      0.024     46.137      0.000
+
+Latent Class 2 (2)
+
+ Variances
+    Y                  0.591      0.013     44.515      0.000
+
+Between Level
+
+Latent Class 1 (1)
+
+ E1       BY
+    Y                  1.000      0.000    999.000    999.000
+
+ E2       BY
+    Y                  0.000      0.000    999.000    999.000
+
+ E1       WITH
+    E2                 0.164      0.020      8.314      0.000
+
+ Means
+    E1                 0.000      0.000    999.000    999.000
+    E2                 0.000      0.000    999.000    999.000
+
+ Intercepts
+    Y                 -1.034      0.028    -37.079      0.000
+
+ Variances
+    E1                 0.277      0.027     10.413      0.000
+    E2                 0.388      0.027     14.252      0.000
+
+ Residual Variances
+    Y                  0.000      0.000    999.000    999.000
+
+Latent Class 2 (2)
+
+ E1       BY
+    Y                  0.000      0.000    999.000    999.000
+
+ E2       BY
+    Y                  1.000      0.000    999.000    999.000
+
+ E1       WITH
+    E2                 0.164      0.020      8.314      0.000
+
+ Means
+    E1                 0.000      0.000    999.000    999.000
+    E2                 0.000      0.000    999.000    999.000
+
+ Intercepts
+    Y                  0.485      0.030     16.176      0.000
+
+ Variances
+    E1                 0.277      0.027     10.413      0.000
+    E2                 0.388      0.027     14.252      0.000
+
+ Residual Variances
+    Y                  0.000      0.000    999.000    999.000
+
+Categorical Latent Variables
+
+Within Level
+
+ Means
+    C#1                0.007      0.019      0.372      0.710
+
+Between Level
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.787E-03
+       (ratio of smallest to largest eigenvalue)
+
+
+     Beginning Time:  23:21:26
+        Ending Time:  23:21:36
+       Elapsed Time:  00:00:10
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen

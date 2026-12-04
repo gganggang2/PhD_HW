@@ -1,0 +1,7 @@
+variable: names are y g cl; 
+usevar = g;
+categorical = g;
+
+data: file=ex2.dat; 
+analysis: estimator = ml;
+model: [g$1];

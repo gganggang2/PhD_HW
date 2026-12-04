@@ -1,0 +1,21 @@
+variable: names are y g cl; 
+within=y d1 d2; 
+usevar=y d1 d2; 
+cluster=cl; 
+
+data: file=ex2.dat; 
+define: d1=2-g; d2=g-1; 
+analysis: type = twolevel random; 
+model: 
+%within% 
+y*1; 
+[y@0]; 
+s1 | y on d1; 
+s2 | y on d2;  
+
+%between% 
+[s1*-1]; 
+[s2*-0.5]; 
+s1*0.3; 
+s2*0.4; 
+s1 with s2*0.2;

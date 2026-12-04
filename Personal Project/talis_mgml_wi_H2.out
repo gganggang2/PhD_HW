@@ -1,0 +1,814 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+12/01/2026  12:08 AM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Multilevel Multigroup CFA H2 (cor = 1) (Within-Level Grouping via KNOWNCLASS);
+
+  DATA:
+    FILE IS talis_data_cmp.dat;
+
+  VARIABLE:
+    NAMES ARE schid cnt sex se1-se12 TT3G34M;
+
+    USEVARIABLES = se5 se6 se7 se8;
+    CLUSTER = schid;
+    CLASSES = c(2);
+    KNOWNCLASS = c(sex = 1 2);
+
+  ANALYSIS:
+    TYPE = TWOLEVEL MIXTURE;
+    ESTIMATOR = ML;
+    PROCESS = 4;
+    ! ALGORITHM = INTEGRATION;
+
+  MODEL:
+    %WITHIN%
+      %OVERALL%
+        fw BY se5@1
+        se6-se8 (lam2-lam4);
+
+      %c#1%
+        fw*1;
+
+      %c#2%
+        fw*1;
+
+    %BETWEEN%
+      %OVERALL%
+        fb BY se5@1
+        se6-se8 (lam2-lam4);
+        fb@0;
+        e by fb; e@1; [e@0];
+
+      %c#1%
+        [fb@0]; e by fb*1;
+
+      %c#2%
+        [fb*0]; e by fb*1;
+
+
+  OUTPUT:
+    SAMPSTAT TECH1 TECH8;
+
+
+
+*** WARNING
+  One or more individual-level variables have no variation within a
+  cluster for the following clusters.
+
+     Variable   Cluster IDs with no within-cluster variation
+
+      SE5         3156
+
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+Multilevel Multigroup CFA H2 (cor = 1) (Within-Level Grouping via KNOWNCLASS);
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        6268
+
+Number of dependent variables                                    4
+Number of independent variables                                  0
+Number of continuous latent variables                            3
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   SE5         SE6         SE7         SE8
+
+Continuous latent variables
+   FW          FB          E
+
+Categorical latent variables
+   C
+
+  Knownclass            C
+
+Variables with special functions
+
+  Cluster variable      SCHID
+
+Estimator                                                       ML
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-02
+    Relative loglikelihood change                        0.100D-05
+    Derivative                                           0.100D-02
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-02
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-02
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Optimization algorithm                                         EMA
+Integration Specifications
+  Type                                                    STANDARD
+  Number of integration points                                  15
+  Dimensions of numerical integration                            1
+  Adaptive quadrature                                           ON
+Cholesky                                                       OFF
+
+Input data file(s)
+  talis_data_cmp.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of clusters                        359
+
+
+
+SAMPLE STATISTICS
+
+
+     SAMPLE STATISTICS
+
+
+           Means
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.839         2.607         2.970         2.788
+
+
+           Covariances
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.532
+ SE6            0.337         0.598
+ SE7            0.320         0.328         0.500
+ SE8            0.326         0.376         0.357         0.573
+
+
+           Correlations
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            1.000
+ SE6            0.598         1.000
+ SE7            0.620         0.600         1.000
+ SE8            0.590         0.643         0.667         1.000
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SE5                   2.839       0.039       1.000    1.42%       2.000      3.000      3.000
+            6268.000       0.532      -0.688       4.000   18.41%       3.000      3.000
+     SE6                   2.607       0.114       1.000    5.33%       2.000      2.000      3.000
+            6268.000       0.598      -0.490       4.000   12.62%       3.000      3.000
+     SE7                   2.970      -0.090       1.000    0.78%       2.000      3.000      3.000
+            6268.000       0.500      -0.648       4.000   22.78%       3.000      4.000
+     SE8                   2.788       0.022       1.000    2.54%       2.000      3.000      3.000
+            6268.000       0.573      -0.643       4.000   17.77%       3.000      3.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       17
+
+Loglikelihood
+
+          H0 Value                      -26003.882
+
+Information Criteria
+
+          Akaike (AIC)                   52041.765
+          Bayesian (BIC)                 52156.399
+          Sample-Size Adjusted BIC       52102.378
+            (n* = (n + 2) / 24)
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+Latent Class 1 (1)
+
+ FW       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.098      0.018     60.675      0.000
+    SE7                1.017      0.016     61.837      0.000
+    SE8                1.106      0.018     61.481      0.000
+
+ Variances
+    FW                 0.216      0.008     26.779      0.000
+
+ Residual Variances
+    SE5                0.225      0.005     44.342      0.000
+    SE6                0.228      0.005     41.921      0.000
+    SE7                0.183      0.004     41.156      0.000
+    SE8                0.198      0.005     39.926      0.000
+
+Latent Class 2 (2)
+
+ FW       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.098      0.018     60.675      0.000
+    SE7                1.017      0.016     61.837      0.000
+    SE8                1.106      0.018     61.481      0.000
+
+ Variances
+    FW                 0.223      0.009     25.359      0.000
+
+ Residual Variances
+    SE5                0.225      0.005     44.342      0.000
+    SE6                0.228      0.005     41.921      0.000
+    SE7                0.183      0.004     41.156      0.000
+    SE8                0.198      0.005     39.926      0.000
+
+Between Level
+
+Latent Class 1 (1)
+
+ FB       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.098      0.018     60.675      0.000
+    SE7                1.017      0.016     61.837      0.000
+    SE8                1.106      0.018     61.481      0.000
+
+ E        BY
+    FB                 0.318      0.016     20.216      0.000
+
+ Means
+    E                  0.000      0.000    999.000    999.000
+
+ Intercepts
+    SE5                2.836      0.020    141.750      0.000
+    SE6                2.603      0.022    119.435      0.000
+    SE7                2.967      0.020    147.251      0.000
+    SE8                2.785      0.022    127.507      0.000
+    FB                 0.000      0.000    999.000    999.000
+
+ Variances
+    E                  1.000      0.000    999.000    999.000
+
+ Residual Variances
+    FB                 0.000      0.000    999.000    999.000
+
+Latent Class 2 (2)
+
+ FB       BY
+    SE5                1.000      0.000    999.000    999.000
+    SE6                1.098      0.018     60.675      0.000
+    SE7                1.017      0.016     61.837      0.000
+    SE8                1.106      0.018     61.481      0.000
+
+ E        BY
+    FB                 0.256      0.015     16.735      0.000
+
+ Means
+    E                  0.000      0.000    999.000    999.000
+
+ Intercepts
+    SE5                2.836      0.020    141.750      0.000
+    SE6                2.603      0.022    119.435      0.000
+    SE7                2.967      0.020    147.251      0.000
+    SE8                2.785      0.022    127.507      0.000
+    FB                -0.011      0.015     -0.721      0.471
+
+ Variances
+    E                  1.000      0.000    999.000    999.000
+
+ Residual Variances
+    FB                 0.000      0.000    999.000    999.000
+
+Categorical Latent Variables
+
+Within Level
+
+ Means
+    C#1                0.172      0.025      6.787      0.000
+
+Between Level
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.284E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR WITHIN LEVEL, LATENT CLASS 1 (1)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5                0             0             0             0
+ SE6                1             0             0             0
+ SE7                2             0             0             0
+ SE8                3             0             0             0
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5                4
+ SE6                0             5
+ SE7                0             0             6
+ SE8                0             0             0             7
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 0             0             0             0
+ C#1                0             0             0             0
+ FB                 0             0             0             0
+ E                  0             0             0             0
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 8
+ C#1                0             0
+ FB                 0             0             0
+ E                  0             0             0             0
+
+
+     PARAMETER SPECIFICATION FOR WITHIN LEVEL, LATENT CLASS 2 (2)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5                0             0             0             0
+ SE6                1             0             0             0
+ SE7                2             0             0             0
+ SE8                3             0             0             0
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5                4
+ SE6                0             5
+ SE7                0             0             6
+ SE8                0             0             0             7
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 0             0             0             0
+ C#1                0             0             0             0
+ FB                 0             0             0             0
+ E                  0             0             0             0
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 9
+ C#1                0             0
+ FB                 0             0             0
+ E                  0             0             0             0
+
+
+     PARAMETER SPECIFICATION FOR BETWEEN LEVEL, LATENT CLASS 1 (1)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                   10            11            12            13
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5                0             0             0             0
+ SE6                0             0             1             0
+ SE7                0             0             2             0
+ SE8                0             0             3             0
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5                0
+ SE6                0             0
+ SE7                0             0             0
+ SE8                0             0             0             0
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 0             0             0             0
+ C#1                0             0             0             0
+ FB                 0             0             0            14
+ E                  0             0             0             0
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 0
+ C#1                0             0
+ FB                 0             0             0
+ E                  0             0             0             0
+
+
+     PARAMETER SPECIFICATION FOR BETWEEN LEVEL, LATENT CLASS 2 (2)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                   10            11            12            13
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5                0             0             0             0
+ SE6                0             0             1             0
+ SE7                0             0             2             0
+ SE8                0             0             3             0
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5                0
+ SE6                0             0
+ SE7                0             0             0
+ SE8                0             0             0             0
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                    0             0            15             0
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 0             0             0             0
+ C#1                0             0             0             0
+ FB                 0             0             0            16
+ E                  0             0             0             0
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW                 0
+ C#1                0             0
+ FB                 0             0             0
+ E                  0             0             0             0
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS REGRESSION MODEL PART
+
+
+           ALPHA(C)
+              C#1           C#2
+              ________      ________
+                   17             0
+
+
+           GAMMA(C)
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ C#1                0             0             0             0
+ C#2                0             0             0             0
+
+
+     STARTING VALUES FOR WITHIN LEVEL, LATENT CLASS 1 (1)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5            1.000         0.000         0.000         0.000
+ SE6            1.000         0.000         0.000         0.000
+ SE7            1.000         0.000         0.000         0.000
+ SE8            1.000         0.000         0.000         0.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.266
+ SE6            0.000         0.299
+ SE7            0.000         0.000         0.250
+ SE8            0.000         0.000         0.000         0.287
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             0.000         0.000         0.000         0.000
+ C#1            0.000         0.000         0.000         0.000
+ FB             0.000         0.000         0.000         0.000
+ E              0.000         0.000         0.000         0.000
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             1.000
+ C#1            0.000         0.000
+ FB             0.000         0.000         0.000
+ E              0.000         0.000         0.000         0.000
+
+
+     STARTING VALUES FOR WITHIN LEVEL, LATENT CLASS 2 (2)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5            1.000         0.000         0.000         0.000
+ SE6            1.000         0.000         0.000         0.000
+ SE7            1.000         0.000         0.000         0.000
+ SE8            1.000         0.000         0.000         0.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.266
+ SE6            0.000         0.299
+ SE7            0.000         0.000         0.250
+ SE8            0.000         0.000         0.000         0.287
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             0.000         0.000         0.000         0.000
+ C#1            0.000         0.000         0.000         0.000
+ FB             0.000         0.000         0.000         0.000
+ E              0.000         0.000         0.000         0.000
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             1.000
+ C#1            0.000         0.000
+ FB             0.000         0.000         0.000
+ E              0.000         0.000         0.000         0.000
+
+
+     STARTING VALUES FOR BETWEEN LEVEL, LATENT CLASS 1 (1)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.839         2.607         2.970         2.788
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5            0.000         0.000         1.000         0.000
+ SE6            0.000         0.000         1.000         0.000
+ SE7            0.000         0.000         1.000         0.000
+ SE8            0.000         0.000         1.000         0.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.000
+ SE6            0.000         0.000
+ SE7            0.000         0.000         0.000
+ SE8            0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             0.000         0.000         0.000         0.000
+ C#1            0.000         0.000         0.000         0.000
+ FB             0.000         0.000         0.000         1.000
+ E              0.000         0.000         0.000         0.000
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             0.000
+ C#1            0.000         0.000
+ FB             0.000         0.000         0.000
+ E              0.000         0.000         0.000         1.000
+
+
+     STARTING VALUES FOR BETWEEN LEVEL, LATENT CLASS 2 (2)
+
+
+           NU
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+                2.839         2.607         2.970         2.788
+
+
+           LAMBDA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ SE5            0.000         0.000         1.000         0.000
+ SE6            0.000         0.000         1.000         0.000
+ SE7            0.000         0.000         1.000         0.000
+ SE8            0.000         0.000         1.000         0.000
+
+
+           THETA
+              SE5           SE6           SE7           SE8
+              ________      ________      ________      ________
+ SE5            0.000
+ SE6            0.000         0.000
+ SE7            0.000         0.000         0.000
+ SE8            0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           BETA
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             0.000         0.000         0.000         0.000
+ C#1            0.000         0.000         0.000         0.000
+ FB             0.000         0.000         0.000         1.000
+ E              0.000         0.000         0.000         0.000
+
+
+           PSI
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ FW             0.000
+ C#1            0.000         0.000
+ FB             0.000         0.000         0.000
+ E              0.000         0.000         0.000         1.000
+
+
+     STARTING VALUES FOR LATENT CLASS REGRESSION MODEL PART
+
+
+           ALPHA(C)
+              C#1           C#2
+              ________      ________
+                0.000         0.000
+
+
+           GAMMA(C)
+              FW            C#1           FB            E
+              ________      ________      ________      ________
+ C#1            0.000         0.000         0.000         0.000
+ C#2            0.000         0.000         0.000         0.000
+
+
+TECHNICAL 8 OUTPUT
+
+
+  ITER  LOGLIKELIHOOD    ABS CHANGE   REL CHANGE      CLASS COUNTS    ALGORITHM
+     1 -0.28339512D+05    0.0000000    0.0000000   3403.000  2865.000    EM
+     2 -0.26111318D+05 2228.1949229    0.0786250   3403.000  2865.000    EM
+     3 -0.26061338D+05   49.9794471    0.0019141   3403.000  2865.000    EM
+     4 -0.26044785D+05   16.5529333    0.0006352   3403.000  2865.000    EM
+     5 -0.26032328D+05   12.4567955    0.0004783   3403.000  2865.000    EM
+     6 -0.26023089D+05    9.2393086    0.0003549   3403.000  2865.000    EM
+     7 -0.26016490D+05    6.5986870    0.0002536   3403.000  2865.000    EM
+     8 -0.26011949D+05    4.5417321    0.0001746   3403.000  2865.000    EM
+     9 -0.26008927D+05    3.0211537    0.0001161   3403.000  2865.000    EM
+    10 -0.26006977D+05    1.9499747    0.0000750   3403.000  2865.000    EM
+    11 -0.26005751D+05    1.2262872    0.0000472   3403.000  2865.000    EM
+    12 -0.26004997D+05    0.7546676    0.0000290   3403.000  2865.000    EM
+    13 -0.26004540D+05    0.4563834    0.0000175   3403.000  2865.000    EM
+    14 -0.26004268D+05    0.2722339    0.0000105   3403.000  2865.000    EM
+    15 -0.26004107D+05    0.1607337    0.0000062   3403.000  2865.000    EM
+    16 -0.26004013D+05    0.0942014    0.0000036   3403.000  2865.000    EM
+    17 -0.26003958D+05    0.0549394    0.0000021   3403.000  2865.000    EM
+    18 -0.26003926D+05    0.0319594    0.0000012   3403.000  2865.000    EM
+    19 -0.26003907D+05    0.0185810    0.0000007   3403.000  2865.000    EM
+    20 -0.26003897D+05    0.0108171    0.0000004   3403.000  2865.000    EM
+    21 -0.26003890D+05    0.0063171    0.0000002   3403.000  2865.000    EM
+    22 -0.26003887D+05    0.0037073    0.0000001   3403.000  2865.000    EM
+    23 -0.26003884D+05    0.0021903    0.0000001   3403.000  2865.000    EM
+    24 -0.26003883D+05    0.0013051    0.0000001   3403.000  2865.000    EM
+    25 -0.26003882D+05    0.0007856    0.0000000   3403.000  2865.000    EM
+
+
+     Beginning Time:  00:08:51
+        Ending Time:  00:08:52
+       Elapsed Time:  00:00:01
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen

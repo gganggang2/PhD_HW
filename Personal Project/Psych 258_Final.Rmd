@@ -490,3 +490,225 @@ summary_table <- do.call(rbind, by(
 rownames(summary_table) <- NULL
 print(summary_table, digits = 3)
 ```
+
+```{r Draw_plot}
+
+library(ggplot2)
+
+plot_sim_metric <- function(df, y_col, plot_title, y_label,
+                            ref_green = NULL, ref_red = NULL,
+                            y_limits = c(0, 1)) {
+  
+  # 1. Clean factor ordering: cov_scale on X-axis, cutpoint as facet rows, N as facet columns
+  df$cov_scale <- factor(df$cov_scale,
+                         levels = c("continuous", "binary"),
+                         labels = c("Continuous", "Binary"))
+  df$test_type <- factor(df$test_type, levels = c("naive", "fair", "score"))
+  df$N_lab     <- factor(paste0("N = ", df$N),
+                         levels = paste0("N = ", sort(unique(df$N))))
+  df$cut_lab   <- factor(paste0("Cutpoint = ", df$cutpoint),
+                         levels = paste0("Cutpoint = ", unique(df$cutpoint)))
+  
+  p <- ggplot(df, aes(x = cov_scale, y = .data[[y_col]], group = test_type)) +
+    # Dark navy lines connecting Continuous vs. Binary for each split method
+    geom_line(color = "#1B2654", linewidth = 0.65) +
+    # Distinct shapes and colors for naive, fair, and score
+    geom_point(aes(shape = test_type, color = test_type), size = 3.2) +
+    scale_color_manual(
+      name   = "Split Method",
+      values = c("naive" = "#F2786D", "fair" = "#129487", "score" = "#3D3D3D"),
+      labels = c("naive" = "Naive", "fair" = "Fair", "score" = "Score")
+    ) +
+    scale_shape_manual(
+      name   = "Split Method",
+      values = c("naive" = 15, "fair" = 16, "score" = 17), # Square, circle, triangle
+      labels = c("naive" = "Naive", "fair" = "Fair", "score" = "Score")
+    ) +
+    # Facet grid: cutpoint on right rows, N on top columns
+    facet_grid(cut_lab ~ N_lab) +
+    coord_cartesian(ylim = y_limits) +
+    labs(
+      title = plot_title,
+      x     = "Covariate Scale",
+      y     = y_label
+    ) +
+    theme_grey(base_size = 12) +
+    theme(
+      plot.title       = element_text(hjust = 0.5, face = "plain", size = 14),
+      legend.position  = "bottom",
+      legend.title     = element_text(size = 10),
+      legend.text      = element_text(size = 10),
+      legend.key       = element_rect(fill = "grey92", color = NA),
+      strip.background = element_rect(fill = "grey82", color = NA),
+      strip.text       = element_text(color = "grey15", size = 10),
+      panel.grid.minor = element_blank()
+    )
+  
+  if (!is.null(ref_green)) {
+    p <- p + geom_hline(yintercept = ref_green, linetype = "dotted",
+                        color = "#1B7837", linewidth = 0.6)
+  }
+  if (!is.null(ref_red)) {
+    p <- p + geom_hline(yintercept = ref_red, linetype = "dotdash",
+                        color = "#B2182B", linewidth = 0.6)
+  }
+  
+  return(p)
+}
+
+# Generate the 3 comparison plots with the original thresholds
+p_power <- plot_sim_metric(
+  df         = summary_table,
+  y_col      = "Power_Full",
+  plot_title = "Variable Selection Accuracy",
+  y_label    = "Variable Selection Accuracy",
+  ref_green  = 1.00,
+  ref_red    = 0.80,
+  y_limits   = c(0, 1.02)
+)
+
+p_type1 <- plot_sim_metric(
+  df         = summary_table,
+  y_col      = "Type1_Noise",
+  plot_title = "False Positive Rate",
+  y_label    = "False Positive Rate",
+  ref_red  = 0.05,
+  y_limits   = c(0, max(0.15, max(summary_table$Type1_Noise, na.rm = TRUE) * 1.1))
+)
+
+p_ari <- plot_sim_metric(
+  df         = summary_table,
+  y_col      = "Mean_ARI",
+  plot_title = "Class Recovery (Mean ARI)",
+  y_label    = "Mean ARI",
+  ref_red    = 1.00,
+  y_limits   = c(0, 1.02)
+)
+
+print(p_power)
+print(p_type1)
+print(p_ari)
+
+# Optional: Save high-resolution PNGs for your slides
+ggsave("fig_power_full.png",  p_power, width = 9, height = 5.5, dpi = 300)
+ggsave("fig_type1_noise.png", p_type1, width = 9, height = 5.5, dpi = 300)
+ggsave("fig_mean_ari.png",    p_ari,   width = 9, height = 5.5, dpi = 300)
+```
+
+```{r cut_precision_plot}
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Reshape summary_table directly for continuous covariates
+cut_long <- summary_table %>%
+  filter(cov_scale == "continuous") %>%
+  select(N, cutpoint, test_type,
+         Bias_c1, RMSE_c1,
+         Bias_c2, RMSE_c2) %>%
+  pivot_longer(
+    cols      = matches("^(Bias|RMSE)_c[12]$"),
+    names_to  = c(".value", "param"),
+    names_sep = "_"
+  ) %>%
+  mutate(
+    param_lab = factor(param, levels = c("c1", "c2"),
+                       labels = c("First Split (X1)", "Second Split (X2)")),
+    N_lab     = factor(paste0("N = ", N),
+                       levels = paste0("N = ", sort(unique(N)))),
+    cut_lab   = factor(paste0("Cutpoint = ", cutpoint),
+                       levels = paste0("Cutpoint = ", unique(cutpoint))),
+    test_type = factor(test_type, levels = c("naive", "fair", "score"))
+  )
+
+# Compute clean, symmetric y-limits around 0 for Bias
+max_abs_bias <- max(abs(cut_long$Bias), na.rm = TRUE)
+bias_ylim    <- c(-max_abs_bias * 1.15, max_abs_bias * 1.15)
+
+dodge <- position_dodge(width = 0.78)
+
+# 1. Cutpoint Bias Bar Graph (param_lab on X-axis, cut_lab as facet rows)
+p_bias <- ggplot(cut_long, aes(x = param_lab, y = Bias, fill = test_type)) +
+  geom_col(position = dodge, width = 0.70, color = "#1B2654", linewidth = 0.35) +
+  geom_hline(yintercept = 0, linetype = "dotted", color = "#1B7837", linewidth = 0.65) +
+  scale_fill_manual(
+    name   = "Split Method",
+    values = c("naive" = "#F2786D", "fair" = "#129487", "score" = "#3D3D3D"),
+    labels = c("naive" = "Naive", "fair" = "Fair", "score" = "Score")
+  ) +
+  facet_grid(cut_lab ~ N_lab) +
+  coord_cartesian(ylim = bias_ylim) +
+  labs(
+    title = "Cutpoint Estimation Bias",
+    x     = "Split Covariates",
+    y     = "Bias"
+  ) +
+  theme_grey(base_size = 12) +
+  theme(
+    plot.title       = element_text(hjust = 0.5, face = "plain", size = 14),
+    legend.position  = "bottom",
+    legend.title     = element_text(size = 10),
+    legend.text      = element_text(size = 10),
+    strip.background = element_rect(fill = "grey82", color = NA),
+    strip.text       = element_text(color = "grey15", size = 10),
+    panel.grid.minor = element_blank()
+  )
+
+# 2. Cutpoint RMSE Bar Graph (param_lab on X-axis, cut_lab as facet rows)
+max_rmse  <- max(cut_long$RMSE, na.rm = TRUE)
+rmse_ylim <- c(0, max_rmse * 1.15)
+
+p_rmse <- ggplot(cut_long, aes(x = param_lab, y = RMSE, fill = test_type)) +
+  geom_col(position = dodge, width = 0.70, color = "#1B2654", linewidth = 0.35) +
+  geom_hline(yintercept = 0, linetype = "dotted", color = "#1B7837", linewidth = 0.65) +
+  scale_fill_manual(
+    name   = "Split Method",
+    values = c("naive" = "#F2786D", "fair" = "#129487", "score" = "#3D3D3D"),
+    labels = c("naive" = "Naive", "fair" = "Fair", "score" = "Score")
+  ) +
+  facet_grid(cut_lab ~ N_lab) +
+  coord_cartesian(ylim = rmse_ylim) +
+  labs(
+    title = "Cutpoint Estimation RMSE",
+    x     = "Split Covariates",
+    y     = "RMSE"
+  ) +
+  theme_grey(base_size = 12) +
+  theme(
+    plot.title       = element_text(hjust = 0.5, face = "plain", size = 14),
+    legend.position  = "bottom",
+    legend.title     = element_text(size = 10),
+    legend.text      = element_text(size = 10),
+    strip.background = element_rect(fill = "grey82", color = NA),
+    strip.text       = element_text(color = "grey15", size = 10),
+    panel.grid.minor = element_blank()
+  )
+
+print(p_bias)
+print(p_rmse)
+
+# Optional: Save high-DPI PNGs for your slides
+ggsave("fig_cutpoint_bias_sd.png", p_bias, width = 9, height = 5.5, dpi = 300)
+ggsave("fig_cutpoint_rmse.png",    p_rmse, width = 9, height = 5.5, dpi = 300)
+```
+
+```{r plot_runtime}
+
+max_rt <- max(summary_table$Mean_Runtime, na.rm = TRUE)
+
+p_runtime <- plot_sim_metric(
+  df         = summary_table,
+  y_col      = "Mean_Runtime",
+  plot_title = "Mean Computation Runtime",
+  y_label    = "Mean Runtime (seconds)",
+  ref_green  = NULL,
+  ref_red    = NULL,
+  y_limits   = c(0, max_rt * 1.15)
+)
+
+print(p_runtime)
+
+# Optional: Save high-resolution PNG for your slides
+ggsave("fig_mean_runtime.png", p_runtime, width = 9, height = 5.5, dpi = 300)
+```

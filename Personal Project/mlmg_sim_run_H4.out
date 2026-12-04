@@ -1,0 +1,194 @@
+Mplus VERSION 8 (Mac)
+MUTHEN & MUTHEN
+11/30/2026  11:54 PM
+
+INPUT INSTRUCTIONS
+
+  variable: names are y g cl;
+  within=y d1 d2;
+  usevar=y d1 d2;
+  cluster=cl;
+
+  data: file=ex2.dat;
+  define: d1=2-g; d2=g-1;
+  analysis: type = twolevel random;
+  model:
+  %within%
+  y*1;
+  [y@0];
+  s1 | y on d1;
+  s2 | y on d2;
+
+  %between%
+  [s1*-1];
+  [s2*-0.5];
+  s1*0.3;
+  s2*0.4;
+  s1 with s2*0.2;
+
+
+
+*** WARNING in MODEL command
+  Variable on the left-hand side of an ON statement in a | statement is a
+  WITHIN variable.  The intercept for this variable is not random.
+  Variable:  Y
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                       10000
+
+Number of dependent variables                                    1
+Number of independent variables                                  2
+Number of continuous latent variables                            2
+
+Observed dependent variables
+
+  Continuous
+   Y
+
+Observed independent variables
+   D1          D2
+
+Continuous latent variables
+   S1          S2
+
+Variables with special functions
+
+  Cluster variable      CL
+
+  Within variables
+   Y           D1          D2
+
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                   100
+Convergence criterion                                    0.100D-05
+Maximum number of EM iterations                                500
+Convergence criteria for the EM algorithm
+  Loglikelihood change                                   0.100D-02
+  Relative loglikelihood change                          0.100D-05
+  Derivative                                             0.100D-03
+Minimum variance                                         0.100D-03
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  ex2.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of clusters                        500
+
+     Average cluster size       20.000
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     Y            0.000
+
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     Y                    -0.277      -0.198      -5.710    0.01%      -1.433     -0.570     -0.208
+           10000.000       1.748      -0.253       3.806    0.01%       0.143      0.884
+     D1                    0.502      -0.007       0.000   49.82%       0.000      0.000      1.000
+           10000.000       0.250      -2.000       1.000   50.18%       1.000      1.000
+     D2                    0.498       0.007       0.000   50.18%       0.000      0.000      0.000
+           10000.000       0.250      -2.000       1.000   49.82%       1.000      1.000
+
+
+     WARNING:  THE SAMPLE CORRELATION OF D2 AND D1 IS -1.000.
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                        6
+
+Loglikelihood
+
+          H0 Value                      -14078.342
+          H0 Scaling Correction Factor      1.0295
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   28168.684
+          Bayesian (BIC)                 28211.946
+          Sample-Size Adjusted BIC       28192.879
+            (n* = (n + 2) / 24)
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ Intercepts
+    Y                  0.000      0.000    999.000    999.000
+
+ Residual Variances
+    Y                  0.842      0.014     60.343      0.000
+
+Between Level
+
+ S1       WITH
+    S2                 0.164      0.020      8.347      0.000
+
+ Means
+    S1                -1.036      0.028    -37.157      0.000
+    S2                 0.483      0.030     16.109      0.000
+
+ Variances
+    S1                 0.301      0.026     11.466      0.000
+    S2                 0.362      0.027     13.245      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.100E+00
+       (ratio of smallest to largest eigenvalue)
+
+
+     Beginning Time:  23:54:16
+        Ending Time:  23:54:16
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2017 Muthen & Muthen
